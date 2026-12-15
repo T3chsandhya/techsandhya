@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design preview: service lists | TechSandhya</title>
+<link rel="icon" href="/site/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/site/assets/css/site.css?v=6">
+<script>document.documentElement.classList.remove('no-js');</script>
+<style>
+/* ===== Preview page only: not for the site ===== */
+.preview-tag { padding: .3rem .75rem; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; color: var(--sky); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.preview-note { background: var(--orange-50); border-bottom: 1px solid var(--orange-line); font-size: .95rem; color: var(--ink-2); }
+.preview-note .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.5rem; padding: .8rem 0; }
+.preview-note p { margin: 0; }
+
+/* ===== Proposed for site.css (moves there once approved) ===== */
+
+/* ---------- Service lists in the two line cards ----------
+   Each list scrolls up in a loop. site.js moves it, and keeps a hidden copy of the list above and below the
+   real one, so the loop has no seam. It stops while the mouse is over it, while keyboard focus is inside,
+   after a tap on a touch screen, when paused, and off screen. Each + opens one group's services; one group
+   is open at a time. The toggle above the list swaps how the services are grouped (the other grouping waits
+   in a <template>). Without JavaScript, or with reduced motion, it is a still list that scrolls by hand. */
+.sl-list { --acc: var(--orange-dark); --acc-50: var(--orange-50); --acc-line: var(--orange-line); --sl-fade: 1.5rem; min-width: 0; margin: .35rem 0 1.6rem; container-type: inline-size; }
+.line-tech .sl-list { --acc: var(--blue); --acc-50: var(--sky-50); --acc-line: var(--sky-line); }
+.sl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .6rem; }
+/* Grouping toggle: two buttons in a pill, the pressed one raised */
+.sl-views { flex: none; display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(2, 48, 71, .07); }
+.sl-views button {
+  padding: .32rem .8rem; border: 0; border-radius: 999px; background: none;
+  font: inherit; font-size: .86rem; font-weight: 700; line-height: 1.3; color: var(--muted); white-space: nowrap; cursor: pointer;
+}
+.sl-views button:hover { color: var(--ink); }
+.sl-views button[aria-pressed="true"] { background: #fff; color: var(--acc); box-shadow: 0 1px 3px rgba(2, 48, 71, .18); }
+.sl-views button:focus-visible { outline-offset: 1px; }
+/* In a narrow card the toggle reads "Service | Programme". */
+@container (max-width: 17rem) {
+  .sl-views button { padding-inline: .65rem; }
+  .sl-by { display: none; }
+  .sl-by + span { text-transform: capitalize; }
+}
+.no-js .sl-views { display: none; }
+.sl-play { flex: none; margin-left: auto; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink-2); cursor: pointer; }
+.sl-play:hover { border-color: var(--acc); color: var(--acc); }
+.sl-play svg { width: .85rem; height: .85rem; fill: currentColor; }
+.sl-play .i-play, .sl-list.is-paused .sl-play .i-pause { display: none; }
+.sl-list.is-paused .sl-play .i-play { display: block; }
+.sl-frame { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.sl-view { height: 21rem; overflow-y: auto; }
+.sl-list.is-looping .sl-view {
+  overflow-y: hidden; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--sl-fade), #000 calc(100% - var(--sl-fade)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--sl-fade), #000 calc(100% - var(--sl-fade)), transparent);
+}
+.sl-list.is-looping .sl-view::-webkit-scrollbar { display: none; }
+/* With a group open, the list also scrolls by hand (mouse wheel, touch), so a long group can be read to the end. */
+.sl-list.is-looping.has-open .sl-view { overflow-y: auto; }
+.sl-list:not(.is-looping) .sl-clone { display: none; }
+.sl-groups { margin: 0; padding: 0; list-style: none; }
+.sl-group { border-bottom: 1px solid var(--line); }
+.sl-group.is-open { background: var(--acc-50); }
+.sl-toggle {
+  display: flex; align-items: flex-start; gap: .7rem; width: 100%; padding: .62rem .9rem; border: 0; background: none;
+  font: inherit; font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--ink); text-align: left; cursor: pointer;
+}
+.sl-toggle:hover { color: var(--acc); }
+.sl-toggle:focus-visible { outline-offset: -3px; border-radius: 0; }
+/* The + turns into a − when its group is open. */
+.sl-plus { position: relative; flex: none; width: 1.4rem; height: 1.4rem; border: 2px solid var(--acc); border-radius: 50%; background: #fff; color: var(--acc); }
+.sl-plus::before, .sl-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: .6rem; height: 2px; margin: -1px 0 0 -.3rem; border-radius: 1px; background: currentColor; transition: transform .2s ease; }
+.sl-plus::after { transform: rotate(90deg); }
+.sl-toggle[aria-expanded="true"] .sl-plus { background: var(--acc); color: #fff; }
+.sl-toggle[aria-expanded="true"] .sl-plus::after { transform: none; }
+/* The second level hangs from its group's − on a thin line, with a dot for each service. */
+.sl-items { margin: 0; padding: 0 .9rem .8rem 3rem; list-style: none; font-size: .95rem; line-height: 1.45; color: var(--ink-2); }
+.sl-items li { position: relative; padding: .2rem 0; }
+.sl-items li::before { content: ""; position: absolute; z-index: 1; left: calc(-1.4rem - 4px); top: calc(.2rem + .725em - 4px); width: 8px; height: 8px; border: 2px solid var(--acc); border-radius: 50%; background: #fff; }
+.sl-items li::after { content: ""; position: absolute; left: calc(-1.4rem - 1px); top: 0; bottom: 0; width: 2px; background: var(--acc-line); }
+.sl-items li:first-child::after { top: -.62rem; }
+.sl-items li:last-child::after { bottom: auto; height: calc(.2rem + .725em); }
+.sl-items li:first-child:last-child::after { height: calc(.82rem + .725em); }
+.sl-items .sl-use { font-size: .9rem; color: var(--muted); }
+.sl-use b { font-weight: 750; color: var(--ink-2); }
+.no-js .sl-items[hidden] { display: block; }
+.no-js .sl-plus, .no-js .sl-play { display: none; }
+@media (prefers-reduced-motion: reduce) { .sl-play { display: none; } }
+@media (max-width: 640px) { .sl-view { height: 19rem; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <span class="brand"><img class="brand-logo" src="/site/assets/img/logo-techsandhya.png" width="865" height="244" alt="TechSandhya"></span>
+    <span class="preview-tag">Design preview</span>
+  </div>
+</header>
+
+<div class="preview-note">
+  <div class="container">
+    <p><strong>Not on the site yet.</strong> The home page's Service lines section, with the new lists. Hover a list to stop it, press + to open a group, and use the toggle above a list to change its grouping.</p>
+  </div>
+</div>
+
+<main id="main">
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Service lines</span>
+        <h2>What each line covers</h2>
+      </div>
+      <div class="grid grid-2 line-grid">
+        <article class="card line-card line-seller">
+          <span class="eyebrow"><span class="keep"><span class="lower">jab</span> shop khulega online</span> <span class="keep"><span class="lower">tab</span> sab milega online</span></span>
+          <h3>Seller Enablement</h3>
+          <p class="for">For FPOs, self-help groups, artisan collectives, NGOs and CSR programmes</p>
+          <div class="sl-list" data-service-list>
+            <div class="sl-head">
+              <div class="sl-views" role="group" aria-label="Group the services">
+                <button type="button" data-view="service" aria-pressed="true"><span class="sl-by">By </span><span>service</span></button>
+                <button type="button" data-view="programme" aria-pressed="false"><span class="sl-by">By </span><span>programme</span></button>
+              </div>
+              <button class="sl-play" type="button" aria-label="Pause the service list">
+                <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1"/><rect x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>
+              </button>
+            </div>
+            <div class="sl-frame">
+              <div class="sl-view">
+                <div class="sl-track">
+                  <ul class="sl-groups">
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-1"><span class="sl-plus" aria-hidden="true"></span><span>Training and capacity building</span></button>
+                      <ul class="sl-items" id="sl-se-1" hidden>
+                        <li>Free 2-hour demo workshop, once per organisation</li>
+                        <li>3-day comprehensive workshop, 6 hours a day</li>
+                        <li>3-day condensed workshop, 2 hours a day</li>
+                        <li>Single-module refresher sessions</li>
+                        <li>Quarterly review sessions</li>
+                        <li>Seller panel training and handover</li>
+                        <li>12 months on our learning platform: follow-up modules, tests and certificates</li>
+                        <li>Workshop material translated and printed in regional languages</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-2"><span class="sl-plus" aria-hidden="true"></span><span>Compliance, licensing and tax</span></button>
+                      <ul class="sl-items" id="sl-se-2" hidden>
+                        <li>e-PAN, GST and Udyam registration</li>
+                        <li>GST amendments and additional places of business</li>
+                        <li>FSSAI registration, state licence and renewal</li>
+                        <li>KYC and document name-consistency checks</li>
+                        <li>Legal Metrology declarations for packaged goods</li>
+                        <li>Monthly GST returns (GSTR-1 and GSTR-3B)</li>
+                        <li>Annual GST return (GSTR-9 and 9C)</li>
+                        <li>Marketplace TCS and TDS reconciliation and credit claims</li>
+                        <li>Trademark search and filing</li>
+                        <li>Brand Registry enrolment and brand authorisation letters</li>
+                        <li>An alert 60 days before any registration lapses</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-3"><span class="sl-plus" aria-hidden="true"></span><span>Brand, advisory and creative</span></button>
+                      <ul class="sl-items" id="sl-se-3" hidden>
+                        <li>Brand name, logo and marketplace banner</li>
+                        <li>Pricing built up from the full landed cost</li>
+                        <li>Packaging advice, including cold-chain and SIOC certification</li>
+                        <li>Product infographics, and lifestyle and model images</li>
+                        <li>White-background image fixes</li>
+                        <li>A+ rich content design</li>
+                        <li>Sponsored Brands creatives and brand storefront pages</li>
+                        <li>Product videos of 15 to 30 seconds</li>
+                        <li>Print-ready packaging and label artwork</li>
+                        <li>On-site product photoshoots</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-4"><span class="sl-plus" aria-hidden="true"></span><span>Cataloguing and listings</span></button>
+                      <ul class="sl-items" id="sl-se-4" hidden>
+                        <li>Photo editing to marketplace standards</li>
+                        <li>Search-friendly titles, bullet points and descriptions</li>
+                        <li>Quality checks and error fixes before go-live</li>
+                        <li>New listings, one at a time or by bulk upload</li>
+                        <li>Variations and parent-child listings</li>
+                        <li>Category and attribute corrections</li>
+                        <li>Fixes for suppressed and error listings</li>
+                        <li>Price, MRP and search-term updates</li>
+                        <li>Moving a catalogue from one marketplace to another</li>
+                        <li>Upkeep of active listings</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-5"><span class="sl-plus" aria-hidden="true"></span><span>Marketplace onboarding and activation</span></button>
+                      <ul class="sl-items" id="sl-se-5" hidden>
+                        <li>Seller account setup and verification</li>
+                        <li>ONDC network onboarding (DigiHaat)</li>
+                        <li>Pickup pincode and courier serviceability checks</li>
+                        <li>Bank and settlement account set-up</li>
+                        <li>Connecting each marketplace to our seller console</li>
+                        <li>Test orders before going live</li>
+                        <li>Resubmitting documents for account verification</li>
+                        <li>Opening further marketplaces</li>
+                        <li>Choosing and setting up the fulfilment model</li>
+                        <li>Enrolling members as sub-sellers under the group's account</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-6"><span class="sl-plus" aria-hidden="true"></span><span>Managed operations and fulfilment</span></button>
+                      <ul class="sl-items" id="sl-se-6" hidden>
+                        <li>Daily order and fulfilment monitoring</li>
+                        <li>Order exceptions and failed pickups</li>
+                        <li>Returns, reverse logistics and RTO investigation</li>
+                        <li>Customer grievances and escalations</li>
+                        <li>Inventory monitoring and restock reminders</li>
+                        <li>Warehouse inbound coordination</li>
+                        <li>Review and rating management</li>
+                        <li>A named account manager and seller coaching</li>
+                        <li>Monthly operations report</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-7"><span class="sl-plus" aria-hidden="true"></span><span>Settlement reconciliation and recovery</span></button>
+                      <ul class="sl-items" id="sl-se-7" hidden>
+                        <li>Settlement reconciliation, order by order</li>
+                        <li>Payment shortfall and fraud investigation, with claims</li>
+                        <li>Recovery of marketplace reimbursements</li>
+                        <li>Shipping fee and weight-discrepancy audits</li>
+                        <li>Audits of past settlements</li>
+                        <li>Ad wallet and prepaid balance management</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-8"><span class="sl-plus" aria-hidden="true"></span><span>Advertising and growth</span></button>
+                      <ul class="sl-items" id="sl-se-8" hidden>
+                        <li>Retail readiness audit</li>
+                        <li>Campaign structure, build and launch</li>
+                        <li>Break-even ACoS and margin ceilings</li>
+                        <li>Keyword research and harvesting</li>
+                        <li>Campaign restructuring</li>
+                        <li>Competitor and product (ASIN) targeting</li>
+                        <li>Listing and A+ copy optimisation</li>
+                        <li>Monthly performance review and seller call</li>
+                        <li>Ongoing campaign management</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-9"><span class="sl-plus" aria-hidden="true"></span><span>Account health and platform support</span></button>
+                      <ul class="sl-items" id="sl-se-9" hidden>
+                        <li>Marketplace support cases</li>
+                        <li>Account health and policy-strike appeals</li>
+                        <li>Suspension reinstatement</li>
+                        <li>Ad account and seller panel access management</li>
+                        <li>ONDC catalogue sync fixes</li>
+                        <li>Responses to IP and counterfeit complaints</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-10"><span class="sl-plus" aria-hidden="true"></span><span>Seller technology and data</span></button>
+                      <ul class="sl-items" id="sl-se-10" hidden>
+                        <li>Our seller console: catalogue, orders, compliance and analytics in one place</li>
+                        <li>Custom data exports and MIS</li>
+                        <li>Custom dashboards</li>
+                        <li>ERP and third-party integrations</li>
+                        <li>Bulk data migration</li>
+                        <li>A sub-seller registry that traces revenue to each member</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-11"><span class="sl-plus" aria-hidden="true"></span><span>Programme management, monitoring and evaluation</span></button>
+                      <ul class="sl-items" id="sl-se-11" hidden>
+                        <li>Programme management and field coordination</li>
+                        <li>Baseline and endline surveys</li>
+                        <li>Crawl-Walk-Run-Fly maturity diagnostic and participant profiles</li>
+                        <li>Donor MIS dashboard and monthly report</li>
+                        <li>Impact assessment and closure report</li>
+                        <li>A dedicated programme space on our platform, with donor access</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-se-12"><span class="sl-plus" aria-hidden="true"></span><span>Monthly managed services</span></button>
+                      <ul class="sl-items" id="sl-se-12" hidden>
+                        <li>Account management: a named account manager, catalogue upkeep, compliance tracking, order monitoring and seller coaching</li>
+                        <li>Digital marketing management: bids, budgets and keywords tuned all month, with a weekly ad-cost review and a monthly review call</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <template data-view="programme">
+              <ul class="sl-groups">
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-sp-1"><span class="sl-plus" aria-hidden="true"></span><span>Artisan and craft programmes</span></button>
+                  <ul class="sl-items" id="sl-sp-1" hidden><li>Brand name, logo and a storefront for the group</li><li>Lifestyle and model images, A+ content and product videos</li><li>Trademark filing and Brand Registry</li><li>Variations for sizes and colours</li><li class="sl-use"><b>For:</b> artisans and craftspeople selling handmade goods, textiles, jewellery and forest products</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-sp-2"><span class="sl-plus" aria-hidden="true"></span><span>Women's enterprise programmes</span></button>
+                  <ul class="sl-items" id="sl-sp-2" hidden><li>Workshops in the members' own language</li><li>e-PAN, GST, Udyam and FSSAI registration</li><li>Product photos, titles and listings</li><li>Seller panel training, then handover</li><li class="sl-use"><b>For:</b> women entrepreneurs selling household products, food items and agri-produce</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-sp-3"><span class="sl-plus" aria-hidden="true"></span><span>Farmer and agri-produce programmes</span></button>
+                  <ul class="sl-items" id="sl-sp-3" hidden><li>FSSAI licences and Legal Metrology declarations</li><li>Cold-chain and perishables packaging advice</li><li>Pricing built up from the full landed cost</li><li>ONDC network onboarding</li><li class="sl-use"><b>For:</b> small farmers and agricultural collectives selling organic produce, specialty crops and value-added goods</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-sp-4"><span class="sl-plus" aria-hidden="true"></span><span>FPO and self-help group programmes</span></button>
+                  <ul class="sl-items" id="sl-sp-4" hidden><li>One seller account for the whole group</li><li>Members enrolled as sub-sellers, with revenue traced to each</li><li>Daily order monitoring and settlement reconciliation</li><li>Monthly operations report</li><li class="sl-use"><b>For:</b> producer organisations, FPOs, self-help groups and cooperatives</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-sp-5"><span class="sl-plus" aria-hidden="true"></span><span>Youth livelihood programmes</span></button>
+                  <ul class="sl-items" id="sl-sp-5" hidden><li>Seller accounts on Amazon, Flipkart, Meesho and ONDC</li><li>Our seller console for catalogue, orders and analytics</li><li>Advertising and growth, with a monthly review</li><li class="sl-use"><b>For:</b> young, digital-savvy sellers from underserved communities</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-sp-6"><span class="sl-plus" aria-hidden="true"></span><span>Small trader programmes</span></button>
+                  <ul class="sl-items" id="sl-sp-6" hidden><li>GST and Udyam registration</li><li>Listings on more marketplaces</li><li>Settlement reconciliation and reimbursement recovery</li><li class="sl-use"><b>For:</b> informal traders, small vendors and MSMEs moving to formal online channels</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-sp-7"><span class="sl-plus" aria-hidden="true"></span><span>Inclusion programmes</span></button>
+                  <ul class="sl-items" id="sl-sp-7" hidden><li>One-to-one seller panel training</li><li>Managed operations while sellers learn by doing</li><li>Workshop material in regional languages</li><li class="sl-use"><b>For:</b> persons with disabilities and other vulnerable groups</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-sp-8"><span class="sl-plus" aria-hidden="true"></span><span>CSR and donor-funded programmes</span></button>
+                  <ul class="sl-items" id="sl-sp-8" hidden><li>Programme management and field coordination</li><li>Crawl-Walk-Run-Fly readiness check, with baseline and endline surveys</li><li>Donor MIS dashboard and monthly report</li><li>Impact assessment and closure report</li><li class="sl-use"><b>For:</b> CSR teams, foundations, NGOs and government programmes funding a cohort</li></ul></li>
+              </ul>
+            </template>
+          </div>
+          <a class="link-arrow" href="/seller-enablement/">Explore seller enablement <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card line-card line-tech">
+          <span class="eyebrow"><span class="keep">Code <span class="lower">se</span> Care <span class="lower">tak</span>:</span> <span class="keep">Tech for Every Samaj.</span></span>
+          <h3>Technology</h3>
+          <p class="for">For foundations, NGOs, social enterprises, ONDC participants and commerce businesses</p>
+          <div class="sl-list" data-service-list>
+            <div class="sl-head">
+              <div class="sl-views" role="group" aria-label="Group the services">
+                <button type="button" data-view="service" aria-pressed="true"><span class="sl-by">By </span><span>service</span></button>
+                <button type="button" data-view="programme" aria-pressed="false"><span class="sl-by">By </span><span>programme</span></button>
+              </div>
+              <button class="sl-play" type="button" aria-label="Pause the service list">
+                <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1"/><rect x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>
+              </button>
+            </div>
+            <div class="sl-frame">
+              <div class="sl-view">
+                <div class="sl-track">
+                  <ul class="sl-groups">
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-1"><span class="sl-plus" aria-hidden="true"></span><span>CSR and FCRA compliant project management</span></button>
+                      <ul class="sl-items" id="sl-te-1" hidden>
+                        <li>Milestones, spend and completion proof for every site</li>
+                        <li>Vendor payments tracked against each installation</li>
+                        <li>Before-and-after evidence and site surveys</li>
+                        <li class="sl-use"><b>Used for:</b> schools, sanitation, solar, sanitary napkin machines, machinery and storage, devices, and lake and tree restoration</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-2"><span class="sl-plus" aria-hidden="true"></span><span>Donor and partner cash flow, tranche by tranche</span></button>
+                      <ul class="sl-items" id="sl-te-2" hidden>
+                        <li>Every tranche followed from donor and partner to spend</li>
+                        <li>Spend recorded per school, site, participant or student</li>
+                        <li>Vendor payments and disbursals in one place</li>
+                        <li class="sl-use"><b>Used for:</b> infrastructure, livelihood inputs, mobility, school meals, health kits and scholarships</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-3"><span class="sl-plus" aria-hidden="true"></span><span>Multi-layered intervention mapping</span></button>
+                      <ul class="sl-items" id="sl-te-3" hidden>
+                        <li>Each participant's training linked to the support that follows</li>
+                        <li>Grants, returnable grants and ONDC sales layered on training</li>
+                        <li>Attendance, assessment and certification across course levels</li>
+                        <li class="sl-use"><b>Used for:</b> entrepreneurship programmes and tiered business courses</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-4"><span class="sl-plus" aria-hidden="true"></span><span>Participant onboarding app</span></button>
+                      <ul class="sl-items" id="sl-te-4" hidden>
+                        <li>Each participant registered once</li>
+                        <li>Seed kits, equipment, vehicles and devices logged per person or centre</li>
+                        <li>Payments tracked against what each person received</li>
+                        <li class="sl-use"><b>Used for:</b> livelihood inputs, e-rickshaws and EVs, and digital devices</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-5"><span class="sl-plus" aria-hidden="true"></span><span>Customised survey forms</span></button>
+                      <ul class="sl-items" id="sl-te-5" hidden>
+                        <li>Attendance, sessions and reach per participant</li>
+                        <li>Pre- and post-tests, and usage and site surveys</li>
+                        <li>Applications and selection, such as for scholarships</li>
+                        <li class="sl-use"><b>Used for:</b> health and hygiene, WASH, school meals, scholarships, market linkages and training courses</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-6"><span class="sl-plus" aria-hidden="true"></span><span>Customised learning management system</span></button>
+                      <ul class="sl-items" id="sl-te-6" hidden>
+                        <li>Courses, modules and tests, with pre- and post-tests</li>
+                        <li>Certificates and completion records</li>
+                        <li>Results that feed job matching and credit-readiness scores</li>
+                        <li class="sl-use"><b>Used for:</b> skilling, life skills, entrepreneurship, savings and digital safety</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-7"><span class="sl-plus" aria-hidden="true"></span><span>Portal for courses and jobs</span></button>
+                      <ul class="sl-items" id="sl-te-7" hidden>
+                        <li>Courses and enrolment in one place</li>
+                        <li>Jobs, applications and offers tracked end to end</li>
+                        <li>Trained candidates matched to jobs, and placements tracked</li>
+                        <li class="sl-use"><b>Used for:</b> skilling and placement programmes</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-8"><span class="sl-plus" aria-hidden="true"></span><span>Social security scheme access</span></button>
+                      <ul class="sl-items" id="sl-te-8" hidden>
+                        <li>A catalogue of government schemes for field agents</li>
+                        <li>Applications made for participants, with status tracked</li>
+                        <li>Farmers linked to agriculture schemes</li>
+                        <li class="sl-use"><b>Used for:</b> social security drives and agriculture programmes</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-9"><span class="sl-plus" aria-hidden="true"></span><span>Android field app</span></button>
+                      <ul class="sl-items" id="sl-te-9" hidden>
+                        <li>Field sessions logged where they happen</li>
+                        <li>Scheme applications made by field agents</li>
+                        <li class="sl-use"><b>Used for:</b> agriculture training and social security drives</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-10"><span class="sl-plus" aria-hidden="true"></span><span>Multi-tenant e-commerce</span></button>
+                      <ul class="sl-items" id="sl-te-10" hidden>
+                        <li>One platform, with a separate store for each seller group</li>
+                        <li>Storefront, catalogue, orders, logistics and automated settlement</li>
+                        <li class="sl-use"><b>Used for:</b> artisans and producers selling on ONDC</li>
+                      </ul>
+                    </li>
+                    <li class="sl-group">
+                      <button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-te-11"><span class="sl-plus" aria-hidden="true"></span><span>Self-hosted online storefront</span></button>
+                      <ul class="sl-items" id="sl-te-11" hidden>
+                        <li>A store of the group's own on milega.online</li>
+                        <li>Selling through ONDC, with orders and settlement handled</li>
+                        <li class="sl-use"><b>Used for:</b> market linkages through ONDC</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <template data-view="programme">
+              <ul class="sl-groups">
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-1"><span class="sl-plus" aria-hidden="true"></span><span>Fashion entrepreneurship</span></button>
+                  <ul class="sl-items" id="sl-tp-1" hidden><li>Training tracked, then linked to grants and ONDC sales</li><li class="sl-use"><b>Technology:</b> learning management system, intervention mapping</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-2"><span class="sl-plus" aria-hidden="true"></span><span>Diagnostic kits and training for community health workers</span></button>
+                  <ul class="sl-items" id="sl-tp-2" hidden><li>Training and kit distribution logged for each health worker</li><li class="sl-use"><b>Technology:</b> survey forms, cash flow by tranche</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-3"><span class="sl-plus" aria-hidden="true"></span><span>Self-paced software tutorials</span></button>
+                  <ul class="sl-items" id="sl-tp-3" hidden><li>Enrolment and course completion tracked</li><li class="sl-use"><b>Technology:</b> survey forms</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-4"><span class="sl-plus" aria-hidden="true"></span><span>Education entrepreneurship</span></button>
+                  <ul class="sl-items" id="sl-tp-4" hidden><li>Training tracked, then linked to returnable grants</li><li class="sl-use"><b>Technology:</b> learning management system, intervention mapping</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-5"><span class="sl-plus" aria-hidden="true"></span><span>Green jobs skilling</span></button>
+                  <ul class="sl-items" id="sl-tp-5" hidden><li>Courses and tests, with job matching on a portal for courses and jobs</li><li class="sl-use"><b>Technology:</b> learning management system, courses and jobs portal</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-6"><span class="sl-plus" aria-hidden="true"></span><span>BFSI skilling</span></button>
+                  <ul class="sl-items" id="sl-tp-6" hidden><li>Courses and tests, with placements tracked</li><li class="sl-use"><b>Technology:</b> learning management system, courses and jobs portal</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-7"><span class="sl-plus" aria-hidden="true"></span><span>Artisan skilling (handicrafts, weaving, pottery)</span></button>
+                  <ul class="sl-items" id="sl-tp-7" hidden><li>Craft training tracked, and artisans sell on ONDC</li><li class="sl-use"><b>Technology:</b> learning management system, multi-tenant e-commerce</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-8"><span class="sl-plus" aria-hidden="true"></span><span>Agriculture training (climate adaptation, livestock, kitchen gardens)</span></button>
+                  <ul class="sl-items" id="sl-tp-8" hidden><li>Field sessions logged, and farmers linked to agriculture schemes</li><li class="sl-use"><b>Technology:</b> Android field app, social security scheme access</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-9"><span class="sl-plus" aria-hidden="true"></span><span>Beauty and wellness skilling</span></button>
+                  <ul class="sl-items" id="sl-tp-9" hidden><li>Training, then a job or an enterprise with a grant</li><li class="sl-use"><b>Technology:</b> learning management system, courses and jobs portal</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-10"><span class="sl-plus" aria-hidden="true"></span><span>Soft, employability and life skills</span></button>
+                  <ul class="sl-items" id="sl-tp-10" hidden><li>Modules and tests that feed job matching</li><li class="sl-use"><b>Technology:</b> learning management system, courses and jobs portal</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-11"><span class="sl-plus" aria-hidden="true"></span><span>IT skilling</span></button>
+                  <ul class="sl-items" id="sl-tp-11" hidden><li>Courses, certificates and placement support</li><li class="sl-use"><b>Technology:</b> learning management system, courses and jobs portal</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-12"><span class="sl-plus" aria-hidden="true"></span><span>Placement support</span></button>
+                  <ul class="sl-items" id="sl-tp-12" hidden><li>Jobs, applications and offers tracked end to end</li><li class="sl-use"><b>Technology:</b> courses and jobs portal</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-13"><span class="sl-plus" aria-hidden="true"></span><span>Sanitary napkin machine installation</span></button>
+                  <ul class="sl-items" id="sl-tp-13" hidden><li>Installation milestones and vendor payments tracked</li><li class="sl-use"><b>Technology:</b> project management, cash flow by tranche</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-14"><span class="sl-plus" aria-hidden="true"></span><span>School infrastructure (stationery, furniture, classrooms, labs, play areas)</span></button>
+                  <ul class="sl-items" id="sl-tp-14" hidden><li>Milestones, spend and completion proof for each school</li><li class="sl-use"><b>Technology:</b> project management, cash flow by tranche</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-15"><span class="sl-plus" aria-hidden="true"></span><span>Livelihood inputs (seed kits, agri-equipment)</span></button>
+                  <ul class="sl-items" id="sl-tp-15" hidden><li>Kits and equipment logged for each participant</li><li class="sl-use"><b>Technology:</b> participant onboarding app, cash flow by tranche</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-16"><span class="sl-plus" aria-hidden="true"></span><span>Ecological restoration (lake rejuvenation, tree plantation)</span></button>
+                  <ul class="sl-items" id="sl-tp-16" hidden><li>Site milestones, before-and-after evidence and surveys</li><li class="sl-use"><b>Technology:</b> project management, survey forms</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-17"><span class="sl-plus" aria-hidden="true"></span><span>WASH facilities</span></button>
+                  <ul class="sl-items" id="sl-tp-17" hidden><li>Facility milestones, completion proof and surveys</li><li class="sl-use"><b>Technology:</b> project management, survey forms</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-18"><span class="sl-plus" aria-hidden="true"></span><span>Mobility support (e-rickshaws, EVs)</span></button>
+                  <ul class="sl-items" id="sl-tp-18" hidden><li>Vehicles logged for each beneficiary, with payments tracked</li><li class="sl-use"><b>Technology:</b> participant onboarding app, cash flow by tranche</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-19"><span class="sl-plus" aria-hidden="true"></span><span>Workplace and business infrastructure (machinery, storage)</span></button>
+                  <ul class="sl-items" id="sl-tp-19" hidden><li>Machinery logged for each enterprise or FPO</li><li class="sl-use"><b>Technology:</b> project management, cash flow by tranche</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-20"><span class="sl-plus" aria-hidden="true"></span><span>Solar energy</span></button>
+                  <ul class="sl-items" id="sl-tp-20" hidden><li>Installations, vendor payments and usage surveys</li><li class="sl-use"><b>Technology:</b> project management, cash flow by tranche</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-21"><span class="sl-plus" aria-hidden="true"></span><span>Digital infrastructure (devices)</span></button>
+                  <ul class="sl-items" id="sl-tp-21" hidden><li>Devices logged for each participant or centre</li><li class="sl-use"><b>Technology:</b> participant onboarding app, project management</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-22"><span class="sl-plus" aria-hidden="true"></span><span>Sexual and reproductive health sessions</span></button>
+                  <ul class="sl-items" id="sl-tp-22" hidden><li>Sessions and reach recorded for each participant</li><li class="sl-use"><b>Technology:</b> survey forms</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-23"><span class="sl-plus" aria-hidden="true"></span><span>Mid-day meals for schools</span></button>
+                  <ul class="sl-items" id="sl-tp-23" hidden><li>Meals, beneficiaries and spend for each school</li><li class="sl-use"><b>Technology:</b> survey forms, cash flow by tranche</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-24"><span class="sl-plus" aria-hidden="true"></span><span>Menstrual health and hygiene</span></button>
+                  <ul class="sl-items" id="sl-tp-24" hidden><li>Awareness sessions and product access recorded</li><li class="sl-use"><b>Technology:</b> survey forms</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-25"><span class="sl-plus" aria-hidden="true"></span><span>WASH training</span></button>
+                  <ul class="sl-items" id="sl-tp-25" hidden><li>Attendance, and pre- and post-tests</li><li class="sl-use"><b>Technology:</b> survey forms</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-26"><span class="sl-plus" aria-hidden="true"></span><span>Social security schemes</span></button>
+                  <ul class="sl-items" id="sl-tp-26" hidden><li>Agents apply for schemes from a catalogue, with status tracked</li><li class="sl-use"><b>Technology:</b> social security scheme access, Android field app</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-27"><span class="sl-plus" aria-hidden="true"></span><span>Scholarships</span></button>
+                  <ul class="sl-items" id="sl-tp-27" hidden><li>Applications, selection and disbursal for each student</li><li class="sl-use"><b>Technology:</b> survey forms, cash flow by tranche</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-28"><span class="sl-plus" aria-hidden="true"></span><span>Market linkages through ONDC</span></button>
+                  <ul class="sl-items" id="sl-tp-28" hidden><li>Storefront, catalogue, orders, logistics and automated settlement</li><li class="sl-use"><b>Technology:</b> multi-tenant e-commerce, self-hosted storefront</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-29"><span class="sl-plus" aria-hidden="true"></span><span>Market linkages through other channels</span></button>
+                  <ul class="sl-items" id="sl-tp-29" hidden><li>Buyer connections and sales recorded</li><li class="sl-use"><b>Technology:</b> survey forms</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-30"><span class="sl-plus" aria-hidden="true"></span><span>Business courses of 6, 10 to 15 and 50 hours</span></button>
+                  <ul class="sl-items" id="sl-tp-30" hidden><li>Attendance, assessments and certification</li><li class="sl-use"><b>Technology:</b> survey forms, intervention mapping</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-31"><span class="sl-plus" aria-hidden="true"></span><span>Savings and financial literacy</span></button>
+                  <ul class="sl-items" id="sl-tp-31" hidden><li>Savings lessons with pre- and post-tests, delivered by us or with a partner</li><li class="sl-use"><b>Technology:</b> learning management system, survey forms</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-32"><span class="sl-plus" aria-hidden="true"></span><span>Credit-readiness training</span></button>
+                  <ul class="sl-items" id="sl-tp-32" hidden><li>Training, plus a credit-readiness score</li><li class="sl-use"><b>Technology:</b> learning management system</li></ul></li>
+                <li class="sl-group"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="sl-tp-33"><span class="sl-plus" aria-hidden="true"></span><span>Digital safety and security training</span></button>
+                  <ul class="sl-items" id="sl-tp-33" hidden><li>Modules and tests on the learning platform</li><li class="sl-use"><b>Technology:</b> learning management system</li></ul></li>
+              </ul>
+            </template>
+          </div>
+          <a class="link-arrow" href="/technology/">Explore technology services <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Proposed for site.js (moves there once approved) ===== -->
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // Home page: the service list in each line card. It scrolls up in a loop: a hidden copy of the list sits
+  // above and below the real one, and since every copy is the same, jumping by one list-length is invisible.
+  // It stops while the mouse is over it, while keyboard focus is inside, after a tap on a touch screen
+  // (until the next tap elsewhere), when paused and off screen. The + on a group opens its services, and
+  // the toggle above the list swaps between groupings (the page holds one; the others wait in <template>s).
+  var serviceLists = document.querySelectorAll('[data-service-list]');
+  for (var s = 0; s < serviceLists.length; s++) setUpServiceList(serviceLists[s]);
+
+  function setUpServiceList(root) {
+    var view = root.querySelector('.sl-view');
+    var track = root.querySelector('.sl-track');
+    var play = root.querySelector('.sl-play');
+    if (!view || !track || !track.querySelector('.sl-groups')) return;
+
+    var SPEED = 22; // pixels a second
+    var hold = { hover: false, focus: false, touch: false, paused: false, offscreen: false };
+    var copies = [], period = 0, pos = 0, lastSet = 0, lastTime = 0, frame = 0, settle = 0, looping = false, open = -1;
+
+    function fade() { return 1.5 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16); }
+
+    function setScroll(y) {
+      view.scrollTop = y;
+      lastSet = view.scrollTop;
+    }
+
+    function copyOf(list) {
+      var copy = list.cloneNode(true);
+      copy.classList.add('sl-clone');
+      copy.setAttribute('aria-hidden', 'true');
+      var ids = copy.querySelectorAll('[id]');
+      for (var i = 0; i < ids.length; i++) ids[i].removeAttribute('id');
+      var buttons = copy.querySelectorAll('button');
+      for (var b = 0; b < buttons.length; b++) {
+        buttons[b].setAttribute('tabindex', '-1');
+        buttons[b].removeAttribute('aria-controls');
+      }
+      return copy;
+    }
+
+    function build() {
+      var old = track.querySelectorAll('.sl-clone');
+      for (var i = 0; i < old.length; i++) track.removeChild(old[i]);
+      var list = track.querySelector('.sl-groups');
+      copies = [list];
+      looping = false;
+      root.classList.remove('is-looping');
+      if (!reduceMotion) {
+        copies = [copyOf(list), list, copyOf(list)];
+        track.insertBefore(copies[0], list);
+        track.appendChild(copies[2]);
+      }
+      open = -1;
+      sync();
+      measure(false);
+      pos = looping ? period - fade() : 0; // the real list's first group sits just under the top fade
+      setScroll(pos);
+      start();
+    }
+
+    // The list loops only when it is taller than its window. keepView: keep the same rows in view when
+    // the copy above appears or goes.
+    function measure(keepView) {
+      period = copies[copies.length > 1 ? 1 : 0].offsetHeight;
+      var can = copies.length > 1 && period > view.clientHeight;
+      if (can === looping) return;
+      looping = can;
+      root.classList.toggle('is-looping', can);
+      if (keepView) {
+        setScroll(view.scrollTop + (can ? period : -period));
+        pos = view.scrollTop;
+      }
+      start();
+    }
+
+    // Bring pos back within [period / 2, period * 1.5): nothing on screen changes.
+    function wrap() {
+      if (!looping || !period) return;
+      var low = period / 2;
+      var next = pos - Math.floor((pos - low) / period) * period;
+      if (Math.abs(next - pos) > 0.5) {
+        pos = next;
+        setScroll(pos);
+      }
+    }
+
+    function running() {
+      return looping && !hold.hover && !hold.focus && !hold.touch && !hold.paused && !hold.offscreen;
+    }
+
+    function start() {
+      if (!frame && running()) {
+        lastTime = 0;
+        frame = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function tick(now) {
+      frame = 0;
+      if (!running()) return;
+      if (lastTime) {
+        pos += SPEED * Math.min(now - lastTime, 100) / 1000;
+        wrap();
+        setScroll(pos);
+      }
+      lastTime = now;
+      frame = window.requestAnimationFrame(tick);
+    }
+
+    function set(reason, value) {
+      if (hold[reason] === value) return;
+      hold[reason] = value;
+      if (reason === 'paused') {
+        root.classList.toggle('is-paused', value);
+        if (play) play.setAttribute('aria-label', value ? 'Play the service list' : 'Pause the service list');
+      }
+      start();
+    }
+
+    // Open state is the same in every copy, so the copies stay the same height.
+    function sync() {
+      for (var c = 0; c < copies.length; c++) {
+        var groups = copies[c].children;
+        for (var g = 0; g < groups.length; g++) {
+          var isOpen = g === open;
+          groups[g].classList.toggle('is-open', isOpen);
+          groups[g].querySelector('.sl-toggle').setAttribute('aria-expanded', String(isOpen));
+          groups[g].querySelector('.sl-items').hidden = !isOpen;
+        }
+      }
+      root.classList.toggle('has-open', open >= 0);
+    }
+
+    // Scroll just enough to bring el clear of the faded edges. If it is taller than the window, its top shows.
+    function reveal(el) {
+      var box = view.getBoundingClientRect();
+      var r = el.getBoundingClientRect();
+      var edge = looping ? fade() : 0;
+      var top = box.top + edge, bottom = box.bottom - edge;
+      var by = r.top < top ? r.top - top : Math.max(0, Math.min(r.bottom - bottom, r.top - top));
+      if (Math.abs(by) < 1) return;
+      if (view.scrollTo) view.scrollTo({ top: view.scrollTop + by, behavior: reduceMotion ? 'auto' : 'smooth' });
+      else view.scrollTop += by;
+    }
+
+    track.addEventListener('click', function (e) {
+      var button = e.target.closest ? e.target.closest('.sl-toggle') : null;
+      if (!button) return;
+      var group = button.parentNode;
+      var index = Array.prototype.indexOf.call(group.parentNode.children, group);
+      var before = button.getBoundingClientRect().top;
+      open = open === index ? -1 : index;
+      sync();
+      setScroll(view.scrollTop + button.getBoundingClientRect().top - before); // the pressed button stays put
+      pos = view.scrollTop;
+      measure(true);
+      if (open === index) reveal(group);
+    });
+
+    // Scrolling by hand (or the smooth scroll of reveal) moves the starting point for the loop.
+    view.addEventListener('scroll', function () {
+      if (Math.abs(view.scrollTop - lastSet) < 2) return; // our own movement
+      pos = lastSet = view.scrollTop;
+      clearTimeout(settle);
+      settle = setTimeout(function () { if (!hold.focus) wrap(); }, 160);
+    }, { passive: true });
+
+    root.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') set('hover', true); });
+    root.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') set('hover', false); });
+    root.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') set('touch', true); });
+    document.addEventListener('pointerdown', function (e) {
+      if (hold.touch && !root.contains(e.target)) set('touch', false);
+    });
+    root.addEventListener('focusin', function (e) {
+      var keyboard = true;
+      try { keyboard = e.target.matches(':focus-visible'); } catch (err) { /* older browsers: treat as keyboard */ }
+      set('focus', keyboard);
+      // After the browser's own scroll to the focused button, move it out of the faded edge if it is there.
+      if (keyboard && track.contains(e.target)) window.requestAnimationFrame(function () { reveal(e.target); });
+    });
+    root.addEventListener('focusout', function (e) {
+      if (!e.relatedTarget || !root.contains(e.relatedTarget)) set('focus', false);
+    });
+    if (play) {
+      play.addEventListener('click', function () {
+        var pause = !hold.paused;
+        if (!pause) hold.touch = false; // a tap on play means go now
+        set('paused', pause);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { set('offscreen', !entries[0].isIntersecting); }).observe(view);
+    }
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () { measure(true); }).observe(track);
+    }
+
+    // Grouping toggle. A fresh copy of the chosen grouping replaces the list, which then starts again from its top.
+    var switches = root.querySelectorAll('.sl-views button[data-view]');
+    var templates = root.querySelectorAll('template[data-view]');
+    var groupings = {}, current = '';
+    for (var t = 0; t < templates.length; t++) {
+      var other = templates[t].content && templates[t].content.querySelector('.sl-groups');
+      if (other) groupings[templates[t].getAttribute('data-view')] = other;
+    }
+    for (var w = 0; w < switches.length; w++) {
+      if (switches[w].getAttribute('aria-pressed') === 'true') current = switches[w].getAttribute('data-view');
+      switches[w].addEventListener('click', function (e) { regroup(e.currentTarget.getAttribute('data-view')); });
+    }
+    if (current) groupings[current] = track.querySelector('.sl-groups').cloneNode(true);
+
+    function regroup(name) {
+      if (name === current || !groupings[name]) return;
+      track.replaceChild(groupings[name].cloneNode(true), track.querySelector('.sl-groups:not(.sl-clone)'));
+      current = name;
+      for (var i = 0; i < switches.length; i++) {
+        switches[i].setAttribute('aria-pressed', String(switches[i].getAttribute('data-view') === name));
+      }
+      build();
+    }
+
+    build();
+  }
+})();
+</script>
+</body>
+</html>

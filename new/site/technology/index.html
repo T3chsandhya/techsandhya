@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology for social-sector programmes: programme platforms, apps and funder dashboards | TechSandhya</title>
+<meta name="description" content="Programme platforms for foundations, NGOs and CSR teams: project and fund tracking, participant and field apps, learning and jobs portals, ONDC commerce and funder dashboards, from the team behind Khulega Online.">
+<link rel="canonical" href="https://techsandhya.com/technology/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechSandhya">
+<meta property="og:title" content="Technology that runs social-sector programmes, from enrolment to funder report">
+<meta property="og:description" content="ONDC/Beckn, commerce platforms, field apps, funder dashboards and DevOps, from the team that runs the technology behind Khulega Online.">
+<meta property="og:url" content="https://techsandhya.com/technology/">
+<meta property="og:image" content="https://techsandhya.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#023047">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=8">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script src="/assets/js/site.js?v=8" defer></script>
+</head>
+<body class="ip-tech">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="seller-bar"><div class="container"><span>Selling on your own?</span><a href="https://khulega.online/">Register, see prices and get help on khulega.online <span aria-hidden="true">→</span></a></div></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="TechSandhya, home">
+      <img class="brand-logo" src="/assets/img/logo-techsandhya.png" width="865" height="244" alt="TechSandhya">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/seller-enablement/">Seller Enablement</a></li>
+        <li><a href="/technology/" aria-current="page">Technology</a></li>
+        <li><a href="/impact/">Impact</a></li>
+        <li><a href="/about/">About</a></li>
+        <li class="nav-cta"><a href="/contact/">Contact us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero ip-hero">
+    <div class="container hero-split">
+      <div>
+        <span class="eyebrow"><span class="keep">Code <span class="lower">se</span> Care <span class="lower">tak</span>:</span> <span class="keep">Tech for Every Samaj.</span></span>
+        <h1>Technology that runs social-sector programmes, from enrolment to funder report</h1>
+        <p class="lead">Apps, platforms and dashboards for foundations, NGOs and CSR programmes, from the team that runs the technology behind Khulega Online every day.</p>
+        <div class="btn-row">
+          <a class="btn btn-sky" href="/contact/?topic=technology#enquiry">Discuss a project</a>
+          <a class="btn btn-outline-light" href="#platform">See the platform</a>
+        </div>
+      </div>
+      <figure class="pic" data-art>
+        <div class="svc-art">
+          <svg class="art" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="A programme dashboard with sample data: counters for sellers, orders and sales, a bar chart of orders by month and a ring chart of orders by channel">
+            <g class="a-in">
+              <rect x="16" y="20" width="448" height="272" rx="12" fill="#00131d" opacity=".35"/>
+              <rect x="16" y="14" width="448" height="272" rx="12" fill="#fff"/>
+              <text x="32" y="38" font-size="11.5" font-weight="800" fill="#023047">Programme dashboard</text>
+              <rect x="372" y="26" width="76" height="18" rx="9" fill="#f1f6f9"/>
+              <text x="410" y="38.3" font-size="8.5" font-weight="700" fill="#55687a" text-anchor="middle">Sample data</text>
+              <path d="M16 50h448" stroke="#e3eaef"/>
+            </g>
+            <g class="a-in" style="--d:.2s">
+              <g fill="#f1f6f9"><rect x="30" y="60" width="132" height="48" rx="9"/><rect x="174" y="60" width="132" height="48" rx="9"/><rect x="318" y="60" width="132" height="48" rx="9"/></g>
+              <g font-size="8.5" fill="#55687a"><text x="42" y="77">Sellers onboarded</text><text x="186" y="77">Orders this month</text><text x="330" y="77">Sales this month</text></g>
+              <g font-size="8" font-weight="800" fill="#15803d" text-anchor="end"><text x="152" y="77">+12%</text><text x="296" y="77">+18%</text><text x="440" y="77">+9%</text></g>
+              <g font-size="16" font-weight="800" fill="#023047"><text x="42" y="99" data-count="1240">1,240</text><text x="186" y="99" data-count="8560">8,560</text><text x="330" y="99" data-count="14.2" data-decimals="1" data-prefix="₹" data-suffix=" lakh">₹14.2 lakh</text></g>
+            </g>
+            <g class="a-in" style="--d:.35s">
+              <rect x="30" y="118" width="200" height="156" rx="9" fill="#fff" stroke="#e3eaef"/>
+              <text x="42" y="136" font-size="9.5" font-weight="800" fill="#0c2333">Orders by month</text>
+              <path d="M42 160h176M42 190h176M42 220h176" stroke="#eef3f6"/>
+              <path d="M42 250h176" stroke="#dbe4ea"/>
+              <g fill="#8ecae6">
+                <rect class="a-grow-y" style="--d:.7s" x="50" y="212" width="16" height="38" rx="3"/>
+                <rect class="a-grow-y" style="--d:.8s" x="78" y="200" width="16" height="50" rx="3"/>
+                <rect class="a-grow-y" style="--d:.9s" x="106" y="192" width="16" height="58" rx="3"/>
+                <rect class="a-grow-y" style="--d:1s" x="134" y="178" width="16" height="72" rx="3"/>
+                <rect class="a-grow-y" style="--d:1.1s" x="162" y="164" width="16" height="86" rx="3"/>
+                <rect class="a-grow-y" style="--d:1.2s" x="190" y="150" width="16" height="100" rx="3" fill="#fb8500"/>
+              </g>
+              <g font-size="8" fill="#55687a" text-anchor="middle"><text x="58" y="264">Jun</text><text x="86" y="264">Jul</text><text x="114" y="264">Aug</text><text x="142" y="264">Sep</text><text x="170" y="264">Oct</text><text x="198" y="264">Nov</text></g>
+            </g>
+            <g class="a-in" style="--d:.45s">
+              <rect x="242" y="118" width="208" height="156" rx="9" fill="#fff" stroke="#e3eaef"/>
+              <text x="254" y="136" font-size="9.5" font-weight="800" fill="#0c2333">Orders by channel</text>
+              <circle cx="300" cy="200" r="36" fill="none" stroke="#eef3f6" stroke-width="14"/>
+              <g fill="none" stroke-width="14">
+                <circle class="a-draw" style="--len:99.8px;--d:.9s;--t:.6s" cx="300" cy="200" r="36" stroke="#fb8500" stroke-dasharray="99.8 226.2" transform="rotate(-90 300 200)"/>
+                <circle class="a-draw" style="--len:43.2px;--d:1.45s;--t:.35s" cx="300" cy="200" r="36" stroke="#219ebc" stroke-dasharray="43.2 226.2" transform="rotate(72 300 200)"/>
+                <circle class="a-draw" style="--len:43.2px;--d:1.75s;--t:.35s" cx="300" cy="200" r="36" stroke="#1f6fae" stroke-dasharray="43.2 226.2" transform="rotate(144 300 200)"/>
+                <circle class="a-draw" style="--len:31.9px;--d:2.05s;--t:.3s" cx="300" cy="200" r="36" stroke="#8ecae6" stroke-dasharray="31.9 226.2" transform="rotate(216 300 200)"/>
+              </g>
+              <text x="300" y="203" font-size="12" font-weight="800" fill="#023047" text-anchor="middle">8,560</text>
+              <text x="300" y="214" font-size="7.5" fill="#55687a" text-anchor="middle">orders</text>
+              <g font-size="8.5" fill="#2f4656">
+                <rect x="356" y="166" width="8" height="8" rx="2" fill="#fb8500"/><text x="368" y="173.5">ONDC 45%</text>
+                <rect x="356" y="184" width="8" height="8" rx="2" fill="#219ebc"/><text x="368" y="191.5">Amazon 20%</text>
+                <rect x="356" y="202" width="8" height="8" rx="2" fill="#1f6fae"/><text x="368" y="209.5">Flipkart 20%</text>
+                <rect x="356" y="220" width="8" height="8" rx="2" fill="#8ecae6"/><text x="368" y="227.5">Meesho 15%</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="container">
+      <ul>
+        <li><a href="#platform">Programme platform</a></li>
+        <li><a href="#commerce">Commerce and ONDC</a></li>
+        <li><a href="#build">Build and run</a></li>
+        <li><a href="#engage">Ways to work</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section" id="platform">
+    <div class="container">
+      <div class="head-split">
+        <div class="section-head">
+          <span class="eyebrow">Programme platform</span>
+          <h2>One platform for the whole programme</h2>
+          <p class="lead">Twelve modules, from the first tranche to the funder report. Take the ones your programme needs: each is set up for your programme's forms, steps and languages.</p>
+        </div>
+        <figure class="pic" data-art>
+          <div class="svc-art">
+            <svg class="art" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="Two phone apps: a field worker registers a participant in English, Hindi or Marathi and adds a photo, and the visit is saved to the team's list">
+              <g class="a-bob" style="--d:.2s"><g class="a-in" style="--d:.5s">
+                <rect x="18" y="74" width="70" height="26" rx="13" fill="#8ecae6" fill-opacity=".16" stroke="#8ecae6"/>
+                <text x="53" y="91" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">PWA</text>
+              </g></g>
+              <g class="a-bob" style="--d:1.4s"><g class="a-in" style="--d:.7s">
+                <rect x="18" y="110" width="94" height="26" rx="13" fill="#fb8500" fill-opacity=".16" stroke="#fb8500"/>
+                <text x="65" y="127" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">React Native</text>
+              </g></g>
+              <g class="a-in" style="--d:.1s">
+                <rect x="126" y="10" width="132" height="280" rx="22" fill="#011f2e" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+                <rect x="133" y="20" width="118" height="260" rx="15" fill="#fff"/>
+                <rect x="178" y="13.5" width="28" height="3.5" rx="1.75" fill="#fff" fill-opacity=".25"/>
+                <path d="M133 48V35a15 15 0 0 1 15-15h88a15 15 0 0 1 15 15v13z" fill="#023047"/>
+                <text x="143" y="38.5" font-size="9.5" font-weight="800" fill="#fff">New participant</text>
+                <g fill="#f1f6f9"><rect x="143" y="56" width="28" height="16" rx="8"/><rect x="175" y="56" width="28" height="16" rx="8"/><rect x="207" y="56" width="28" height="16" rx="8"/></g>
+                <g style="--d:1.6s">
+                  <rect class="a-lang" x="143" y="56" width="28" height="16" rx="8" fill="#fb8500"/>
+                  <g font-size="8" fill="#55687a">
+                    <text class="a-ph1" x="143" y="88">Name</text><text class="a-ph2" x="143" y="88">नाम</text><text class="a-ph3" x="143" y="88">नाव</text>
+                    <text class="a-ph1" x="143" y="124">Village</text><text class="a-ph2" x="143" y="124">गाँव</text><text class="a-ph3" x="143" y="124">गाव</text>
+                    <text class="a-ph1" x="143" y="160">Phone</text><text class="a-ph2" x="143" y="160">फ़ोन</text><text class="a-ph3" x="143" y="160">फोन</text>
+                    <text class="a-ph1" x="143" y="196">Photo</text><text class="a-ph2" x="143" y="196">फ़ोटो</text><text class="a-ph3" x="143" y="196">फोटो</text>
+                  </g>
+                </g>
+                <g font-size="8.5" font-weight="800" fill="#023047" text-anchor="middle"><text x="157" y="67.5">EN</text><text x="189" y="67.5">हिं</text><text x="221" y="67.5">मरा</text></g>
+                <g fill="#fff" stroke="#dbe4ea"><rect x="143" y="92" width="98" height="18" rx="5"/><rect x="143" y="128" width="98" height="18" rx="5"/><rect x="143" y="164" width="98" height="18" rx="5"/></g>
+                <g fill="#023047">
+                  <rect class="a-grow" style="--d:.8s" x="149" y="98.5" width="60" height="5" rx="2.5"/>
+                  <rect class="a-grow" style="--d:1.3s" x="149" y="134.5" width="44" height="5" rx="2.5"/>
+                  <rect class="a-grow" style="--d:1.8s" x="149" y="170.5" width="52" height="5" rx="2.5"/>
+                </g>
+                <rect x="143" y="200" width="46" height="36" rx="6" fill="#f1f6f9" stroke="#bfe0f0" stroke-dasharray="3 3"/>
+                <rect x="157" y="211" width="18" height="13" rx="3" fill="none" stroke="#8aa0b1" stroke-width="1.5"/>
+                <circle cx="166" cy="217.5" r="3.5" fill="none" stroke="#8aa0b1" stroke-width="1.5"/>
+                <g class="a-pop" style="--d:2.5s">
+                  <rect x="143" y="200" width="46" height="36" rx="6" fill="#fff3e2"/>
+                  <rect x="160" y="207" width="12" height="4" rx="1" fill="#023047"/>
+                  <rect x="159" y="210" width="14" height="20" rx="3.5" fill="#ffb703"/>
+                  <rect x="161.5" y="216" width="9" height="7" rx="1" fill="#fff"/>
+                </g>
+                <g class="a-pop" style="--d:2.7s"><circle cx="202" cy="218" r="6.5" fill="#15803d"/><path d="M199 218l2 2 4-4.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <rect x="143" y="248" width="98" height="24" rx="8" fill="#fb8500"/>
+                <text x="192" y="263.5" font-size="9.5" font-weight="800" fill="#023047" text-anchor="middle">Submit</text>
+                <g class="a-fade" style="--d:3.1s">
+                  <rect x="143" y="248" width="98" height="24" rx="8" fill="#15803d"/>
+                  <path d="M174 260l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="188" y="263.5" font-size="9.5" font-weight="800" fill="#fff">Saved</text>
+                </g>
+                <rect class="a-flash" style="--d:2.3s" x="133" y="20" width="118" height="260" rx="15" fill="#fff"/>
+              </g>
+              <g class="a-in" style="--d:.3s">
+                <rect x="280" y="48" width="116" height="232" rx="20" fill="#011f2e" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+                <rect x="286" y="58" width="104" height="212" rx="14" fill="#fff"/>
+                <text x="296" y="78" font-size="9" font-weight="800" fill="#023047">Today's visits</text>
+                <text x="296" y="90" font-size="7.5" fill="#55687a">12 of 15 done</text>
+                <rect x="296" y="96" width="84" height="5" rx="2.5" fill="#eef3f6"/>
+                <rect class="a-grow" style="--d:.8s" x="296" y="96" width="67" height="5" rx="2.5" fill="#15803d"/>
+                <g fill="#f1f6f9"><rect x="294" y="110" width="88" height="30" rx="8"/><rect x="294" y="148" width="88" height="30" rx="8"/><rect x="294" y="186" width="88" height="30" rx="8"/><rect x="294" y="224" width="88" height="30" rx="8"/></g>
+                <circle cx="308" cy="125" r="8" fill="#ffb703"/><circle cx="308" cy="163" r="8" fill="#8ecae6"/><circle cx="308" cy="201" r="8" fill="#fb8500"/><circle cx="308" cy="239" r="8" fill="#219ebc"/>
+                <g fill="#0c2333" fill-opacity=".75"><rect x="321" y="119" width="36" height="4.5" rx="2.25"/><rect x="321" y="157" width="30" height="4.5" rx="2.25"/><rect x="321" y="195" width="38" height="4.5" rx="2.25"/><rect x="321" y="233" width="32" height="4.5" rx="2.25"/></g>
+                <g fill="#9fb2c1"><rect x="321" y="128" width="26" height="4" rx="2"/><rect x="321" y="166" width="22" height="4" rx="2"/><rect x="321" y="204" width="28" height="4" rx="2"/><rect x="321" y="242" width="24" height="4" rx="2"/></g>
+                <g class="a-pop" style="--d:1s"><circle cx="371" cy="125" r="6" fill="#15803d"/><path d="M368.3 125l1.9 1.9 3.6-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <g class="a-pop" style="--d:1.25s"><circle cx="371" cy="163" r="6" fill="#15803d"/><path d="M368.3 163l1.9 1.9 3.6-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <g class="a-pop" style="--d:1.5s"><circle cx="371" cy="201" r="6" fill="#15803d"/><path d="M368.3 201l1.9 1.9 3.6-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <g class="a-gone" style="--d:3.3s"><circle class="a-blink" style="--d:0s" cx="371" cy="239" r="4.5" fill="#fb8500"/></g>
+                <g class="a-pop" style="--d:3.3s"><circle cx="371" cy="239" r="6" fill="#15803d"/><path d="M368.3 239l1.9 1.9 3.6-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+              </g>
+              <g class="a-pop" style="--d:3.4s">
+                <rect x="330" y="33" width="138" height="28" rx="14" fill="#00131d" opacity=".35"/>
+                <rect x="330" y="30" width="138" height="28" rx="14" fill="#fff"/>
+                <circle cx="346" cy="44" r="7" fill="#15803d"/>
+                <path d="M342.8 44l2.2 2.2 4.4-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="359" y="47.5" font-size="9.5" font-weight="800" fill="#023047">Visit saved</text>
+              </g>
+            </svg>
+          </div>
+        </figure>
+      </div>
+
+      <ol class="lifecycle" aria-label="The modules at each stage of a programme">
+        <li>
+          <h3 class="lc-title">Fund and track</h3>
+          <p class="lc-note">Money and milestones, from the donor to each site</p>
+          <ul class="lc-mods">
+            <li><a href="#tm-projects">Project management</a></li>
+            <li><a href="#tm-cash-flow">Cash flow by tranche</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3 class="lc-title">Enrol</h3>
+          <p class="lc-note">Each participant registered once, out in the field</p>
+          <ul class="lc-mods">
+            <li><a href="#tm-onboarding">Onboarding app</a></li>
+            <li><a href="#tm-field-app">Field app</a></li>
+            <li><a href="#tm-surveys">Survey forms</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3 class="lc-title">Train and support</h3>
+          <p class="lc-note">Courses, grants, jobs and schemes, linked to each person</p>
+          <ul class="lc-mods">
+            <li><a href="#tm-lms">Learning platform</a></li>
+            <li><a href="#tm-mapping">Intervention mapping</a></li>
+            <li><a href="#tm-jobs">Courses and jobs portal</a></li>
+            <li><a href="#tm-schemes">Scheme access</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3 class="lc-title">Sell</h3>
+          <p class="lc-note">Stores and ONDC for the producers you back</p>
+          <ul class="lc-mods">
+            <li><a href="#tm-multi-tenant">Multi-tenant stores</a></li>
+            <li><a href="#tm-storefront">Own storefront</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3 class="lc-title">Report</h3>
+          <p class="lc-note">Indicators and dashboards for funders and your team</p>
+          <ul class="lc-mods">
+            <li><a href="#tm-mis">MIS and dashboards</a></li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="ct" data-catalogue>
+        <div class="ct-bar">
+          <div class="sl-views" role="group" aria-label="Group the modules">
+            <button type="button" data-view="service" aria-pressed="true">By service</button>
+            <button type="button" data-view="programme" aria-pressed="false">By programme</button>
+          </div>
+          <button class="ct-all" type="button">Open all</button>
+        </div>
+        <div class="ct-view" data-view="service">
+          <p class="ct-view-name">By service</p>
+          <ul class="ct-groups">
+            <li class="ct-group" id="tm-projects">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-projects-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">CSR and FCRA compliant project management</span><span class="ct-stage">Fund and track</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> schools, sanitation, solar, sanitary napkin machines, machinery and storage, devices, and lake and tree restoration</p>
+              <ul class="ct-items" id="tm-projects-list" hidden="until-found">
+                <li><span class="ct-plain">Milestones, spend and completion proof for every site</span></li>
+                <li><span class="ct-plain">Vendor payments tracked against each installation</span></li>
+                <li><span class="ct-plain">Before-and-after evidence and site surveys</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-cash-flow">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-cash-flow-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Donor and partner cash flow, tranche by tranche</span><span class="ct-stage">Fund and track</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> infrastructure, livelihood inputs, mobility, school meals, health kits and scholarships</p>
+              <ul class="ct-items" id="tm-cash-flow-list" hidden="until-found">
+                <li><span class="ct-plain">Every tranche followed from donor and partner to spend</span></li>
+                <li><span class="ct-plain">Spend recorded per school, site, participant or student</span></li>
+                <li><span class="ct-plain">Vendor payments and disbursals in one place</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-onboarding">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-onboarding-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Participant onboarding app</span><span class="ct-stage">Enrol</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> livelihood inputs, e-rickshaws and EVs, and digital devices</p>
+              <ul class="ct-items" id="tm-onboarding-list" hidden="until-found">
+                <li><span class="ct-plain">Each participant registered once</span></li>
+                <li><span class="ct-plain">Seed kits, equipment, vehicles and devices logged per person or centre</span></li>
+                <li><span class="ct-plain">Payments tracked against what each person received</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-field-app">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-field-app-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Android field app</span><span class="ct-stage">Enrol</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> agriculture training and social security drives</p>
+              <ul class="ct-items" id="tm-field-app-list" hidden="until-found">
+                <li><span class="ct-plain">Field sessions logged where they happen</span></li>
+                <li><span class="ct-plain">Scheme applications made by field agents</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-surveys">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-surveys-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Customised survey forms</span><span class="ct-stage">Enrol</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> health and hygiene, WASH, school meals, scholarships, market linkages and training courses</p>
+              <ul class="ct-items" id="tm-surveys-list" hidden="until-found">
+                <li><span class="ct-plain">Attendance, sessions and reach per participant</span></li>
+                <li><span class="ct-plain">Pre- and post-tests, and usage and site surveys</span></li>
+                <li><span class="ct-plain">Applications and selection, such as for scholarships</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-lms">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-lms-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Customised learning management system</span><span class="ct-stage">Train and support</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> skilling, life skills, entrepreneurship, savings and digital safety</p>
+              <ul class="ct-items" id="tm-lms-list" hidden="until-found">
+                <li><span class="ct-plain">Courses, modules and tests, with pre- and post-tests</span></li>
+                <li><span class="ct-plain">Certificates and completion records</span></li>
+                <li><span class="ct-plain">Results that feed job matching and credit-readiness scores</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-mapping">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-mapping-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Multi-layered intervention mapping</span><span class="ct-stage">Train and support</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> entrepreneurship programmes and tiered business courses</p>
+              <ul class="ct-items" id="tm-mapping-list" hidden="until-found">
+                <li><span class="ct-plain">Each participant's training linked to the support that follows</span></li>
+                <li><span class="ct-plain">Grants, returnable grants and ONDC sales layered on training</span></li>
+                <li><span class="ct-plain">Attendance, assessment and certification across course levels</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-jobs">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-jobs-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Portal for courses and jobs</span><span class="ct-stage">Train and support</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> skilling and placement programmes</p>
+              <ul class="ct-items" id="tm-jobs-list" hidden="until-found">
+                <li><span class="ct-plain">Courses and enrolment in one place</span></li>
+                <li><span class="ct-plain">Jobs, applications and offers tracked end to end</span></li>
+                <li><span class="ct-plain">Trained candidates matched to jobs, and placements tracked</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-schemes">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-schemes-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Social security scheme access</span><span class="ct-stage">Train and support</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> social security drives and agriculture programmes</p>
+              <ul class="ct-items" id="tm-schemes-list" hidden="until-found">
+                <li><span class="ct-plain">A catalogue of government schemes for field agents</span></li>
+                <li><span class="ct-plain">Applications made for participants, with status tracked</span></li>
+                <li><span class="ct-plain">Farmers linked to agriculture schemes</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-multi-tenant">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-multi-tenant-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Multi-tenant e-commerce</span><span class="ct-stage">Sell</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> artisans and producers selling on ONDC</p>
+              <ul class="ct-items" id="tm-multi-tenant-list" hidden="until-found">
+                <li><span class="ct-plain">One platform, with a separate store for each seller group</span></li>
+                <li><span class="ct-plain">Storefront, catalogue, orders, logistics and automated settlement</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-storefront">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-storefront-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Self-hosted online storefront</span><span class="ct-stage">Sell</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> market linkages through ONDC</p>
+              <ul class="ct-items" id="tm-storefront-list" hidden="until-found">
+                <li><span class="ct-plain">A store of the group's own on milega.online</span></li>
+                <li><span class="ct-plain">Selling through ONDC, with orders and settlement handled</span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="tm-mis">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="tm-mis-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Programme MIS and funder dashboards</span><span class="ct-stage">Report</span></button></h3>
+              <p class="ct-sum"><b>Used for:</b> funder, marketplace and internal reporting</p>
+              <ul class="ct-items" id="tm-mis-list" hidden="until-found">
+                <li><span class="ct-plain">Data pipelines from your apps, forms and spreadsheets</span></li>
+                <li><span class="ct-plain">A programme MIS that brings the records of every module together</span></li>
+                <li><span class="ct-plain">Dashboards in QuickSight or Power BI for funders and your own team</span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="ct-view" data-view="programme" hidden>
+          <p class="ct-view-name">By programme</p>
+          <ul class="ct-groups">
+            <li class="ct-group" id="ts-skilling">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="ts-skilling-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Skilling and jobs</span><span class="ct-count">8 programmes</span></button></h3>
+              <p class="ct-sum">Courses, tests and certificates, then jobs and placements</p>
+              <ul class="ct-items" id="ts-skilling-list" hidden="until-found">
+                <li><span class="ct-name">Self-paced software tutorials</span><span class="ct-desc">Enrolment and course completion tracked</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-surveys">survey forms</a></span></li>
+                <li><span class="ct-name">Green jobs skilling</span><span class="ct-desc">Courses and tests, with job matching on a portal for courses and jobs</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a>, <a href="#tm-jobs">courses and jobs portal</a></span></li>
+                <li><span class="ct-name">BFSI skilling</span><span class="ct-desc">Courses and tests, with placements tracked</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a>, <a href="#tm-jobs">courses and jobs portal</a></span></li>
+                <li><span class="ct-name">Beauty and wellness skilling</span><span class="ct-desc">Training, then a job or an enterprise with a grant</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a>, <a href="#tm-jobs">courses and jobs portal</a></span></li>
+                <li><span class="ct-name">Soft, employability and life skills</span><span class="ct-desc">Modules and tests that feed job matching</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a>, <a href="#tm-jobs">courses and jobs portal</a></span></li>
+                <li><span class="ct-name">IT skilling</span><span class="ct-desc">Courses, certificates and placement support</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a>, <a href="#tm-jobs">courses and jobs portal</a></span></li>
+                <li><span class="ct-name">Placement support</span><span class="ct-desc">Jobs, applications and offers tracked end to end</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-jobs">courses and jobs portal</a></span></li>
+                <li><span class="ct-name">Digital safety and security training</span><span class="ct-desc">Modules and tests on the learning platform</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a></span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="ts-enterprise">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="ts-enterprise-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Enterprise and market linkages</span><span class="ct-count">6 programmes</span></button></h3>
+              <p class="ct-sum">Training for entrepreneurs, linked to grants and sales</p>
+              <ul class="ct-items" id="ts-enterprise-list" hidden="until-found">
+                <li><span class="ct-name">Fashion entrepreneurship</span><span class="ct-desc">Training tracked, then linked to grants and ONDC sales</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a>, <a href="#tm-mapping">intervention mapping</a></span></li>
+                <li><span class="ct-name">Education entrepreneurship</span><span class="ct-desc">Training tracked, then linked to returnable grants</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a>, <a href="#tm-mapping">intervention mapping</a></span></li>
+                <li><span class="ct-name">Artisan skilling (handicrafts, weaving, pottery)</span><span class="ct-desc">Craft training tracked, and artisans sell on ONDC</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a>, <a href="#tm-multi-tenant">multi-tenant e-commerce</a></span></li>
+                <li><span class="ct-name">Market linkages through ONDC</span><span class="ct-desc">Storefront, catalogue, orders, logistics and automated settlement</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-multi-tenant">multi-tenant e-commerce</a>, <a href="#tm-storefront">self-hosted storefront</a></span></li>
+                <li><span class="ct-name">Market linkages through other channels</span><span class="ct-desc">Buyer connections and sales recorded</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-surveys">survey forms</a></span></li>
+                <li><span class="ct-name">Business courses of 6, 10 to 15 and 50 hours</span><span class="ct-desc">Attendance, assessments and certification</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-surveys">survey forms</a>, <a href="#tm-mapping">intervention mapping</a></span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="ts-finance">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="ts-finance-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Financial inclusion and social protection</span><span class="ct-count">4 programmes</span></button></h3>
+              <p class="ct-sum">Schemes, scholarships, savings and credit-readiness</p>
+              <ul class="ct-items" id="ts-finance-list" hidden="until-found">
+                <li><span class="ct-name">Social security schemes</span><span class="ct-desc">Agents apply for schemes from a catalogue, with status tracked</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-schemes">social security scheme access</a>, <a href="#tm-field-app">Android field app</a></span></li>
+                <li><span class="ct-name">Scholarships</span><span class="ct-desc">Applications, selection and disbursal for each student</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-surveys">survey forms</a>, <a href="#tm-cash-flow">cash flow by tranche</a></span></li>
+                <li><span class="ct-name">Savings and financial literacy</span><span class="ct-desc">Savings lessons with pre- and post-tests, delivered by us or with a partner</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a>, <a href="#tm-surveys">survey forms</a></span></li>
+                <li><span class="ct-name">Credit-readiness training</span><span class="ct-desc">Training, plus a credit-readiness score</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-lms">learning management system</a></span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="ts-health">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="ts-health-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Health, hygiene and nutrition</span><span class="ct-count">7 programmes</span></button></h3>
+              <p class="ct-sum">Sessions, kits, facilities and meals, recorded for each person and site</p>
+              <ul class="ct-items" id="ts-health-list" hidden="until-found">
+                <li><span class="ct-name">Diagnostic kits and training for community health workers</span><span class="ct-desc">Training and kit distribution logged for each health worker</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-surveys">survey forms</a>, <a href="#tm-cash-flow">cash flow by tranche</a></span></li>
+                <li><span class="ct-name">Sanitary napkin machine installation</span><span class="ct-desc">Installation milestones and vendor payments tracked</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-projects">project management</a>, <a href="#tm-cash-flow">cash flow by tranche</a></span></li>
+                <li><span class="ct-name">WASH facilities</span><span class="ct-desc">Facility milestones, completion proof and surveys</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-projects">project management</a>, <a href="#tm-surveys">survey forms</a></span></li>
+                <li><span class="ct-name">Sexual and reproductive health sessions</span><span class="ct-desc">Sessions and reach recorded for each participant</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-surveys">survey forms</a></span></li>
+                <li><span class="ct-name">Mid-day meals for schools</span><span class="ct-desc">Meals, beneficiaries and spend for each school</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-surveys">survey forms</a>, <a href="#tm-cash-flow">cash flow by tranche</a></span></li>
+                <li><span class="ct-name">Menstrual health and hygiene</span><span class="ct-desc">Awareness sessions and product access recorded</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-surveys">survey forms</a></span></li>
+                <li><span class="ct-name">WASH training</span><span class="ct-desc">Attendance, and pre- and post-tests</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-surveys">survey forms</a></span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="ts-agri">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="ts-agri-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Agriculture, energy and environment</span><span class="ct-count">4 programmes</span></button></h3>
+              <p class="ct-sum">Field training, farm inputs, solar and restoration, tracked to each site</p>
+              <ul class="ct-items" id="ts-agri-list" hidden="until-found">
+                <li><span class="ct-name">Agriculture training (climate adaptation, livestock, kitchen gardens)</span><span class="ct-desc">Field sessions logged, and farmers linked to agriculture schemes</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-field-app">Android field app</a>, <a href="#tm-schemes">social security scheme access</a></span></li>
+                <li><span class="ct-name">Livelihood inputs (seed kits, agri-equipment)</span><span class="ct-desc">Kits and equipment logged for each participant</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-onboarding">participant onboarding app</a>, <a href="#tm-cash-flow">cash flow by tranche</a></span></li>
+                <li><span class="ct-name">Ecological restoration (lake rejuvenation, tree plantation)</span><span class="ct-desc">Site milestones, before-and-after evidence and surveys</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-projects">project management</a>, <a href="#tm-surveys">survey forms</a></span></li>
+                <li><span class="ct-name">Solar energy</span><span class="ct-desc">Installations, vendor payments and usage surveys</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-projects">project management</a>, <a href="#tm-cash-flow">cash flow by tranche</a></span></li>
+              </ul>
+            </li>
+            <li class="ct-group" id="ts-infra">
+              <h3 class="ct-h"><button class="sl-toggle" type="button" aria-expanded="false" aria-controls="ts-infra-list"><span class="sl-plus" aria-hidden="true"></span><span class="ct-title">Infrastructure and assets</span><span class="ct-count">4 programmes</span></button></h3>
+              <p class="ct-sum">Classrooms, vehicles, machinery and devices, tracked to each school, person or centre</p>
+              <ul class="ct-items" id="ts-infra-list" hidden="until-found">
+                <li><span class="ct-name">School infrastructure (stationery, furniture, classrooms, labs, play areas)</span><span class="ct-desc">Milestones, spend and completion proof for each school</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-projects">project management</a>, <a href="#tm-cash-flow">cash flow by tranche</a></span></li>
+                <li><span class="ct-name">Mobility support (e-rickshaws, EVs)</span><span class="ct-desc">Vehicles logged for each beneficiary, with payments tracked</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-onboarding">participant onboarding app</a>, <a href="#tm-cash-flow">cash flow by tranche</a></span></li>
+                <li><span class="ct-name">Workplace and business infrastructure (machinery, storage)</span><span class="ct-desc">Machinery logged for each enterprise or FPO</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-projects">project management</a>, <a href="#tm-cash-flow">cash flow by tranche</a></span></li>
+                <li><span class="ct-name">Digital infrastructure (devices)</span><span class="ct-desc">Devices logged for each participant or centre</span><span class="ct-mods"><b>Technology:</b> <a href="#tm-onboarding">participant onboarding app</a>, <a href="#tm-projects">project management</a></span></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="commerce">
+    <div class="container">
+      <div class="split">
+        <figure class="pic" data-art>
+          <div class="svc-art">
+            <svg class="art" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="The ONDC network: a search from a buyer app reaches seller apps through the network, the replies come back, and the order is confirmed through API calls">
+              <g class="a-fade" font-size="10" font-weight="800" text-anchor="middle"><text x="68" y="24" fill="#8ecae6">Buyer apps</text><text x="412" y="24" fill="#fb8500">Seller apps</text></g>
+              <path class="a-fade" style="--d:.3s" d="M86 61.5L211 99.3M87 108h123M86 154.5L211 116.7M269 99.3L393 61.8M270 108h123M269 116.7L393 154.2" stroke="#8ecae6" stroke-opacity=".45" stroke-width="1.5"/>
+              <g class="a-pop" style="--d:.2s">
+                <circle cx="240" cy="108" r="46" fill="#8ecae6" fill-opacity=".1"/>
+                <circle class="a-spin" style="--t:14s" cx="240" cy="108" r="39" fill="none" stroke="#8ecae6" stroke-width="1.5" stroke-dasharray="3 6"/>
+                <circle cx="240" cy="108" r="30" fill="#fff"/>
+                <text x="240" y="108" font-size="13" font-weight="800" fill="#023047" text-anchor="middle">ONDC</text>
+                <text x="240" y="120" font-size="7.5" font-weight="700" fill="#55687a" text-anchor="middle">network</text>
+              </g>
+              <g fill="#fff">
+                <g transform="translate(68 56)"><g class="a-pop" style="--d:.35s"><circle r="19"/><rect x="-6" y="-10" width="12" height="20" rx="2.5" fill="none" stroke="#023047" stroke-width="2"/><path d="M-2 6h4" stroke="#023047" stroke-width="1.6" stroke-linecap="round"/></g></g>
+                <g transform="translate(68 108)"><g class="a-pop" style="--d:.45s"><circle r="19"/><rect x="-6" y="-10" width="12" height="20" rx="2.5" fill="none" stroke="#023047" stroke-width="2"/><path d="M-2 6h4" stroke="#023047" stroke-width="1.6" stroke-linecap="round"/></g></g>
+                <g transform="translate(68 160)"><g class="a-pop" style="--d:.55s"><circle r="19"/><rect x="-6" y="-10" width="12" height="20" rx="2.5" fill="none" stroke="#023047" stroke-width="2"/><path d="M-2 6h4" stroke="#023047" stroke-width="1.6" stroke-linecap="round"/></g></g>
+                <g transform="translate(412 56)"><g class="a-pop" style="--d:.4s"><rect x="-19" y="-19" width="38" height="38" rx="10"/><path d="M-9-2h18l-2-6h-14z" fill="#fb8500"/><path d="M-7.5-2v10h15V-2" fill="none" stroke="#023047" stroke-width="2" stroke-linejoin="round"/><path d="M-2 8V3h4v5" fill="none" stroke="#023047" stroke-width="1.6"/></g></g>
+                <g transform="translate(412 108)"><g class="a-pop" style="--d:.5s"><rect x="-19" y="-19" width="38" height="38" rx="10"/><path d="M-9-2h18l-2-6h-14z" fill="#fb8500"/><path d="M-7.5-2v10h15V-2" fill="none" stroke="#023047" stroke-width="2" stroke-linejoin="round"/><path d="M-2 8V3h4v5" fill="none" stroke="#023047" stroke-width="1.6"/></g></g>
+                <g transform="translate(412 160)"><g class="a-pop" style="--d:.6s"><rect x="-19" y="-19" width="38" height="38" rx="10"/><path d="M-9-2h18l-2-6h-14z" fill="#fb8500"/><path d="M-7.5-2v10h15V-2" fill="none" stroke="#023047" stroke-width="2" stroke-linejoin="round"/><path d="M-2 8V3h4v5" fill="none" stroke="#023047" stroke-width="1.6"/></g></g>
+              </g>
+              <circle class="a-hop" style="--d:.4s;--dx:125px;--dy:37.8px" cx="86" cy="61.5" r="4" fill="#fb8500"/>
+              <circle class="a-hop" style="--d:1.6s;--dx:124px;--dy:-37.5px" cx="269" cy="99.3" r="4" fill="#fb8500"/>
+              <circle class="a-hop" style="--d:1.6s;--dx:123px" cx="270" cy="108" r="4" fill="#fb8500"/>
+              <circle class="a-hop" style="--d:1.6s;--dx:124px;--dy:37.5px" cx="269" cy="116.7" r="4" fill="#fb8500"/>
+              <circle class="a-hop" style="--d:2.8s;--dx:-124px;--dy:37.5px" cx="393" cy="61.8" r="4" fill="#8ecae6"/>
+              <circle class="a-hop" style="--d:2.8s;--dx:-123px" cx="393" cy="108" r="4" fill="#8ecae6"/>
+              <circle class="a-hop" style="--d:2.8s;--dx:-124px;--dy:-37.5px" cx="393" cy="154.2" r="4" fill="#8ecae6"/>
+              <circle class="a-hop" style="--d:4s;--dx:-125px;--dy:-37.8px" cx="211" cy="99.3" r="4" fill="#8ecae6"/>
+              <g class="a-pop" style="--d:5.2s">
+                <rect x="178" y="160" width="124" height="24" rx="12" fill="#15803d"/>
+                <path d="M191 172l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="207" y="175.5" font-size="9.5" font-weight="800" fill="#fff">Order confirmed</text>
+              </g>
+              <g class="a-in" style="--d:.3s">
+                <rect x="24" y="200" width="432" height="84" rx="10" fill="#011f2e" stroke="#8ecae6" stroke-opacity=".3"/>
+                <text class="t-mono" x="36" y="216" font-size="8" fill="#8ecae6" fill-opacity=".8">api log</text>
+              </g>
+              <g class="t-mono" font-size="9">
+                <g class="a-in" style="--d:.6s"><text x="36" y="233" fill="#fb8500">→ search</text><text x="132" y="233" fill="#cfe6f3">"ragi flour"</text><text x="444" y="233" fill="#6ee7a0" text-anchor="end">200 OK</text></g>
+                <g class="a-in" style="--d:3s"><text x="36" y="247" fill="#8ecae6">← on_search</text><text x="132" y="247" fill="#cfe6f3">3 sellers, 12 items</text><text x="444" y="247" fill="#6ee7a0" text-anchor="end">200 OK</text></g>
+                <g class="a-in" style="--d:4.4s"><text x="36" y="261" fill="#fb8500">→ select</text><text x="132" y="261" fill="#cfe6f3">Ragi flour, 1 kg</text><text x="444" y="261" fill="#6ee7a0" text-anchor="end">200 OK</text></g>
+                <g class="a-in" style="--d:5s"><text x="36" y="275" fill="#fb8500">→ confirm</text><text x="132" y="275" fill="#cfe6f3">order #2041</text><text x="444" y="275" fill="#6ee7a0" text-anchor="end">200 OK</text></g>
+              </g>
+            </svg>
+          </div>
+        </figure>
+        <div>
+          <span class="eyebrow">Commerce and ONDC</span>
+          <h2>The commerce stack behind Khulega Online</h2>
+          <p class="lead">We run a live seller platform on the ONDC network, our own seller console and the stores on milega.online. We build the same for others.</p>
+          <ul class="ticks">
+            <li>Beckn-compliant APIs, buyer and seller apps, catalogue sync and ONDC network integration</li>
+            <li>Multi-tenant and multi-marketplace platforms, with a store for each seller group</li>
+            <li>Own-brand stores, AI-assisted cataloguing, and links to payments, logistics and marketplaces</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid grid-4 after-grid proof-grid">
+        <article class="card">
+          <span class="stat-num">20,000+</span>
+          <h3 style="margin-top:.5rem">Sellers onboarded onto ONDC</h3>
+          <p>Technology and implementation partner in a Collective Good Foundation programme that brought more than 20,000 sellers onto the ONDC network.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></div>
+          <h3>Unified Seller Console</h3>
+          <p>One console for catalogue, orders and compliance tracking across seller accounts on Amazon, Flipkart, Meesho and ONDC, at <a href="https://usc.khulega.online/">usc.khulega.online</a>.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div>
+          <h3>Stores on milega.online</h3>
+          <p>A store for each producer group, with its own catalogue, cart, policies and search-friendly product data, such as <a href="https://afarm.milega.online/">afarm.milega.online</a> and <a href="https://beadworks.milega.online/">beadworks.milega.online</a>.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
+          <h3>Kharcha Calculator</h3>
+          <p>A pricing engine generated from our rate card: five languages, PDFs in Indian scripts, sharing on WhatsApp, and nothing a seller types leaves the phone. <a href="https://khulega.online/kharcha-calculator/">Try it</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="build">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Build and run</span>
+        <h2>Custom builds, and the running of them</h2>
+        <p class="lead">When a module is not enough: apps, data and cloud work, with support after launch.</p>
+        <div class="grid grid-2 mini-cards">
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+            <h3>Apps</h3>
+            <p>PWA and React Native apps for participants, sellers and field staff, in the languages they speak.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg></div>
+            <h3>Data and reporting</h3>
+            <p>ETL pipelines, programme MIS, and dashboards in QuickSight or Power BI.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 17.9 9 4.5 4.5 0 0 1 17.5 18z"/></svg></div>
+            <h3>Cloud and DevOps</h3>
+            <p>AWS architecture, CI/CD across environments, logging, monitoring and cost tuning.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Security and support</h3>
+            <p>Security policies and risk registers, VAPT fixes and hardening, L2/L3 support and incident management.</p>
+          </article>
+        </div>
+      </div>
+      <figure class="pic" data-art>
+        <div class="svc-art">
+          <svg class="art" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="A technology stack: apps, stores and dashboards on top of APIs for ONDC, payments, logistics and marketplaces, running on AWS with DevOps, monitoring and security">
+            <g class="a-in">
+              <rect x="76" y="12" width="40" height="70" rx="8" fill="#fff"/>
+              <rect x="80" y="20" width="32" height="54" rx="3" fill="#e8f4fa"/>
+              <rect x="89" y="15" width="14" height="2.5" rx="1.25" fill="#dbe4ea"/>
+              <rect x="84" y="25" width="18" height="4" rx="2" fill="#023047"/>
+              <rect x="84" y="33" width="24" height="12" rx="3" fill="#8ecae6"/>
+              <rect x="84" y="49" width="24" height="12" rx="3" fill="#ffb703"/>
+              <rect x="84" y="65" width="14" height="4" rx="2" fill="#bfe0f0"/>
+            </g>
+            <g class="a-in" style="--d:.12s">
+              <rect x="186" y="14" width="108" height="66" rx="7" fill="#fff"/>
+              <path d="M186 26v-5a7 7 0 0 1 7-7h94a7 7 0 0 1 7 7v5z" fill="#edf2f6"/>
+              <g fill="#c9d4dd"><circle cx="194" cy="20" r="2"/><circle cx="201" cy="20" r="2"/><circle cx="208" cy="20" r="2"/></g>
+              <rect x="194" y="32" width="28" height="24" rx="4" fill="#fff3e2"/><rect x="226" y="32" width="28" height="24" rx="4" fill="#e8f4fa"/><rect x="258" y="32" width="28" height="24" rx="4" fill="#e8f6ed"/>
+              <g fill="#dbe4ea"><rect x="194" y="61" width="22" height="4" rx="2"/><rect x="226" y="61" width="22" height="4" rx="2"/><rect x="258" y="61" width="22" height="4" rx="2"/></g>
+              <g fill="#fb8500"><rect x="194" y="69" width="14" height="4" rx="2"/><rect x="226" y="69" width="14" height="4" rx="2"/><rect x="258" y="69" width="14" height="4" rx="2"/></g>
+            </g>
+            <g class="a-in" style="--d:.24s">
+              <rect x="330" y="14" width="108" height="66" rx="7" fill="#fff"/>
+              <rect x="340" y="23" width="40" height="5" rx="2.5" fill="#023047"/>
+              <path d="M340 70h88" stroke="#dbe4ea"/>
+              <g fill="#8ecae6">
+                <rect class="a-grow-y" style="--d:.8s" x="344" y="56" width="10" height="14" rx="2"/>
+                <rect class="a-grow-y" style="--d:.9s" x="360" y="48" width="10" height="22" rx="2"/>
+                <rect class="a-grow-y" style="--d:1s" x="376" y="52" width="10" height="18" rx="2"/>
+                <rect class="a-grow-y" style="--d:1.1s" x="392" y="40" width="10" height="30" rx="2"/>
+                <rect class="a-grow-y" style="--d:1.2s" x="408" y="32" width="10" height="38" rx="2" fill="#fb8500"/>
+              </g>
+            </g>
+            <g class="a-fade" style="--d:.4s" font-size="10" font-weight="800" fill="#fff" text-anchor="middle"><text x="96" y="97">Apps</text><text x="240" y="97">Stores</text><text x="384" y="97">Dashboards</text></g>
+            <path class="a-fade" style="--d:.5s" d="M96 104v28M240 104v28M384 104v28M140 174v30M240 174v30M340 174v30" stroke="#8ecae6" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 4"/>
+            <g class="a-in" style="--d:.45s">
+              <rect x="36" y="132" width="408" height="42" rx="21" fill="#8ecae6" fill-opacity=".14" stroke="#8ecae6" stroke-opacity=".7" stroke-width="1.5"/>
+              <text x="49" y="156" font-size="8.5" font-weight="800" fill="#8ecae6">APIs</text>
+            </g>
+            <g font-size="9.5" font-weight="800" fill="#023047" text-anchor="middle">
+              <g class="a-pop" style="--d:.7s"><rect x="77" y="142" width="80" height="22" rx="11" fill="#fff"/><text x="117" y="156.5">ONDC · Beckn</text></g>
+              <g class="a-pop" style="--d:.8s"><rect x="169" y="142" width="64" height="22" rx="11" fill="#fff"/><text x="201" y="156.5">Payments</text></g>
+              <g class="a-pop" style="--d:.9s"><rect x="245" y="142" width="62" height="22" rx="11" fill="#fff"/><text x="276" y="156.5">Logistics</text></g>
+              <g class="a-pop" style="--d:1s"><rect x="319" y="142" width="84" height="22" rx="11" fill="#fff"/><text x="361" y="156.5">Marketplaces</text></g>
+            </g>
+            <g class="a-in" style="--d:.6s">
+              <rect x="36" y="210" width="408" height="76" rx="14" fill="#00131d" opacity=".35"/>
+              <rect x="36" y="204" width="408" height="76" rx="14" fill="#fff"/>
+              <path d="M58 244H88A8 8 0 0 0 88 228A12 12 0 0 0 66 224A9 9 0 0 0 58 244Z" fill="#e8f4fa" stroke="#1f6fae" stroke-width="1.6" stroke-linejoin="round"/>
+              <text x="104" y="228" font-size="10.5" font-weight="800" fill="#023047">AWS</text>
+              <text x="104" y="241" font-size="8.5" fill="#55687a">Cloud and DevOps</text>
+              <g fill="#023047"><rect x="212" y="214" width="56" height="11" rx="3"/><rect x="212" y="229" width="56" height="11" rx="3"/><rect x="212" y="244" width="56" height="11" rx="3"/></g>
+              <g fill="#fff" fill-opacity=".35"><rect x="218" y="218" width="20" height="3" rx="1.5"/><rect x="218" y="233" width="20" height="3" rx="1.5"/><rect x="218" y="248" width="20" height="3" rx="1.5"/></g>
+              <g fill="#6ee7a0">
+                <circle class="a-blink" style="--d:.2s" cx="254" cy="219.5" r="1.9"/><circle class="a-blink" style="--d:.9s" cx="261" cy="219.5" r="1.9"/>
+                <circle class="a-blink" style="--d:.5s" cx="254" cy="234.5" r="1.9"/><circle class="a-blink" style="--d:1.3s" cx="261" cy="234.5" r="1.9"/>
+                <circle class="a-blink" style="--d:.7s" cx="254" cy="249.5" r="1.9"/><circle class="a-blink" style="--d:.1s" cx="261" cy="249.5" r="1.9"/>
+              </g>
+              <path d="M318 214l12 4.5v9c0 8-5.5 12.5-12 14.5-6.5-2-12-6.5-12-14.5v-9z" fill="#e8f6ed" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/>
+              <path class="a-draw" style="--len:16px;--d:1.4s" d="M313 228l3.5 3.5 6.5-7" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16"/>
+              <text x="338" y="228" font-size="10.5" font-weight="800" fill="#023047">Security</text>
+              <text x="338" y="241" font-size="8.5" fill="#55687a">CI/CD · Monitoring</text>
+              <path class="a-beat" style="--d:1.2s" d="M52 266H176l6-10 6 18 6-14 4 6H300l5-8 5 12 4-4H428" fill="none" stroke="#fb8500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100"/>
+            </g>
+            <circle class="a-hop" style="--t:3s;--d:1.2s;--dy:-28px" cx="96" cy="132" r="3" fill="#fb8500"/>
+            <circle class="a-hop" style="--t:3s;--d:1.9s;--dy:28px" cx="240" cy="104" r="3" fill="#8ecae6"/>
+            <circle class="a-hop" style="--t:3s;--d:2.6s;--dy:-28px" cx="384" cy="132" r="3" fill="#fb8500"/>
+            <circle class="a-hop" style="--t:3s;--d:1.5s;--dy:30px" cx="140" cy="174" r="3" fill="#8ecae6"/>
+            <circle class="a-hop" style="--t:3s;--d:2.2s;--dy:-30px" cx="240" cy="204" r="3" fill="#fb8500"/>
+            <circle class="a-hop" style="--t:3s;--d:2.9s;--dy:30px" cx="340" cy="174" r="3" fill="#8ecae6"/>
+          </svg>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="engage">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ways to work</span>
+        <h2>How you can engage us</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Flexible monthly team</h3>
+          <p>Pick the roles you need and switch them on or off each month, with no quantity commitment. Committed roles have a one-month minimum and are billed monthly in advance.</p>
+        </article>
+        <article class="card">
+          <h3>Hourly blocks</h3>
+          <p>For audits, fixes and advice: time-and-materials billing in blocks of at least 20 hours.</p>
+        </article>
+        <article class="card">
+          <h3>Fixed-scope project</h3>
+          <p>A written scope, timeline and price for well-defined work, such as a store, an integration or a dashboard.</p>
+        </article>
+      </div>
+      <p class="callout">Running a social-impact programme? Ask about our reduced rates.</p>
+      <h3 class="after-grid">Roles we staff</h3>
+      <ul class="chips">
+        <li>Tech lead</li>
+        <li>Backend engineer (Python, FastAPI)</li>
+        <li>Frontend engineer (React, Next.js)</li>
+        <li>Mobile engineer (PWA, React Native)</li>
+        <li>DevOps engineer (AWS, CI/CD, IaC)</li>
+        <li>Data engineer (dbt, Airflow, PostgreSQL)</li>
+        <li>QA engineer</li>
+        <li>L2/L3 support engineer</li>
+        <li>Solution architect</li>
+        <li>Product manager / business analyst</li>
+        <li>Security lead</li>
+        <li>AI/ML specialist</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <span class="eyebrow">Next step</span>
+          <h2>Tell us what you need built</h2>
+          <p>A short call is enough to start. We usually reply within 24 hours.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-sky" href="/contact/?topic=technology#enquiry">Discuss a project</a>
+          <a class="btn btn-outline-light" href="mailto:admin@techsandhya.com?subject=Technology%20project">Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand brand-footer" href="/" aria-label="TechSandhya, home">
+        <img class="brand-logo" src="/assets/img/logo-techsandhya.png" width="865" height="244" alt="TechSandhya">
+      </a>
+      <p>Seller enablement and technology for India's social-enterprises.</p>
+    </div>
+    <div>
+      <h2 class="footer-h">Services</h2>
+      <ul>
+        <li><a href="/seller-enablement/">Seller Enablement</a></li>
+        <li><a href="/technology/">Technology Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Company</h2>
+      <ul>
+        <li><a href="/impact/">Impact</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+        <li><a href="/terms-and-conditions/">Terms and conditions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Talk to us</h2>
+      <ul>
+        <li><a href="mailto:admin@techsandhya.com">admin@techsandhya.com</a></li>
+        <li><a href="tel:+919226697740">+91 92266 97740</a> (call or WhatsApp)</li>
+        <li>Block 14, B Wing 102, Balaji Diamond, Virar West, Palghar, Maharashtra 401303</li>
+        <li><a href="https://www.linkedin.com/company/techsandhya/">LinkedIn</a> · <a href="https://www.facebook.com/techsandhya">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-legal">
+    <p>© <span data-year>2026</span> Sandhya Technology Solutions and Operations LLP · GSTIN 27AFOFS2802K1ZN</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919226697740?text=Hello%20TechSandhya%2C%20I%20would%20like%20to%20know%20more." aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.6z"/></svg>
+  <span>WhatsApp</span>
+</a>
+</body>
+</html>

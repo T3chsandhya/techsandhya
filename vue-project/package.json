@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File ../new/tools/serve.ps1",
+    "dev:vue": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },

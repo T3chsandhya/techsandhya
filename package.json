@@ -1,0 +1,10 @@
+{
+  "name": "techsandhya",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TechSandhya website — serves the static site from new/site",
+  "scripts": {
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File ./new/tools/serve.ps1",
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File ./new/tools/serve.ps1"
+  }
+}

@@ -1,0 +1,220 @@
+/* Seller Enablement and Technology pages: design preview styles.
+   Proposed additions to site.css (v7). Once approved they move into site.css, before the CTA band rules.
+   Each page names its line on <body>: ip-seller (orange) or ip-tech (blue), and the page takes that colour. */
+
+/* ---------- Line colour, and room for the sticky bars ---------- */
+:root { --header-h: 70px; --subnav-h: 3.3rem; }
+.ip-seller { --acc: var(--orange-dark); --acc-50: var(--orange-50); --acc-line: var(--orange-line); --acc-on-navy: var(--orange); --way-glow: rgba(251, 133, 0, .26); }
+.ip-tech { --acc: var(--blue); --acc-50: var(--sky-50); --acc-line: var(--sky-line); --acc-on-navy: var(--sky); --way-glow: rgba(142, 202, 230, .3); }
+/* A link to a section or a group lands just below the header and the section links. */
+main [id] { scroll-margin-top: calc(var(--header-h) + var(--subnav-h) + 1rem); }
+
+/* ---------- Page top: the line's tagline, the heading and an animated picture ---------- */
+.ip-hero .container { padding-block: 3.25rem 3.75rem; }
+.hero-split { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(2rem, .5rem + 4vw, 4rem); align-items: center; }
+.ip-hero .eyebrow { display: block; container-type: inline-size; color: var(--acc-on-navy); }
+.ip-hero h1 { font-size: clamp(2rem, 1.3rem + 1.8vw, 2.6rem); }
+.hero-split .pic { width: 100%; max-width: 34rem; justify-self: end; }
+@media (max-width: 920px) {
+  .hero-split { grid-template-columns: minmax(0, 1fr); }
+  .hero-split .pic { justify-self: start; max-width: 31rem; }
+}
+
+/* ---------- Animated pictures beside the text ----------
+   The pictures from the home page carousels (see "Animated pictures" above), in the same frame.
+   One plays when it scrolls into view (the script adds .is-active) and rests, complete, off screen. */
+.pic { margin: 0; min-width: 0; }
+.pic .svc-art { border-color: rgba(2, 48, 71, .14); box-shadow: var(--shadow); }
+.page-hero .pic .svc-art { border-color: rgba(255, 255, 255, .16); box-shadow: 0 28px 60px rgba(0, 0, 0, .35); }
+
+/* A section heading with its picture alongside */
+.head-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(1.5rem, .5rem + 3vw, 3.5rem); align-items: center; margin-bottom: 2.5rem; }
+.head-split .section-head { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .head-split { grid-template-columns: minmax(0, 1fr); }
+  .head-split .pic, .split .pic { max-width: 32rem; }
+}
+
+/* ---------- Section links: a row under the page top that sticks below the header ---------- */
+.subnav { position: sticky; top: var(--header-h); z-index: 40; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 8px 18px -16px rgba(2, 48, 71, .55); }
+.subnav ul { display: flex; gap: .3rem; margin: 0; padding: .45rem 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.subnav ul::-webkit-scrollbar { display: none; }
+/* On a narrow screen the row scrolls sideways; a fade at the edge shows there is more. */
+.subnav.has-more ul { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); }
+.subnav a { display: block; padding: .48rem .9rem; border-radius: 999px; font-size: .95rem; font-weight: 700; line-height: 1.3; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.subnav a:hover { background: var(--bg-alt); color: var(--ink); }
+.subnav a[aria-current="true"] { background: var(--acc-50); color: var(--acc); }
+.subnav a:focus-visible { outline-offset: -3px; }
+
+/* ---------- Full service list ----------
+   The home page list at full size: the same groups, the same + and line. Both groupings are in the page and
+   the toggle shows one. Any number of groups can be open; "Open all" opens every group of the grouping shown.
+   Closed groups are hidden "until found", so the browser's find-in-page still reaches their services and
+   opens the group. Without JavaScript, both groupings show in full. */
+.ct-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-bottom: 1rem; }
+.ct-bar .sl-views button { padding: .45rem 1.05rem; font-size: .95rem; }
+.ct-all { margin-left: auto; padding: .45rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: .92rem; font-weight: 700; line-height: 1.3; color: var(--ink-2); cursor: pointer; }
+.ct-all:hover { border-color: var(--acc); color: var(--acc); }
+.no-js .ct-all { display: none; }
+.ct-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0; padding: .75rem 1.25rem; list-style: none; background: #f8fafb; border-bottom: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+.ct-legend .ct-tag { margin-right: .4rem; }
+.ct-view { overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(2, 48, 71, .04); }
+.ct-view[hidden] { display: none; }
+.no-js .ct-view[hidden] { display: block; }
+.ct-view + .ct-view { margin-top: 1.5rem; }
+/* Without JavaScript each grouping gets a title, since the toggle is gone. */
+.ct-view-name { display: none; margin: 0; padding: .75rem 1.25rem; background: var(--bg-alt); border-bottom: 1px solid var(--line); font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.no-js .ct-view-name { display: block; }
+.ct-groups { margin: 0; padding: 0; list-style: none; }
+.ct-group { border-bottom: 1px solid var(--line); }
+.ct-group:last-child { border-bottom: 0; }
+.ct-group.is-open { background: linear-gradient(180deg, var(--acc-50), rgba(255, 255, 255, 0) 12rem); }
+.ct-h { margin: 0; font-size: 1.08rem; letter-spacing: 0; }
+.ct .sl-toggle { gap: .8rem; padding: .95rem 1.25rem .45rem 1.1rem; font-size: inherit; line-height: 1.35; }
+.ct-title { flex: 1 1 auto; min-width: 0; }
+.ct-count, .ct-stage { flex: none; margin-top: .05rem; padding: .12rem .6rem; border-radius: 999px; background: var(--bg-alt); font-size: .78rem; font-weight: 700; line-height: 1.5; color: var(--muted); white-space: nowrap; }
+.ct-stage { background: var(--acc-50); color: var(--acc); }
+.ct-sum { margin: 0; padding: 0 1.25rem .95rem 3.3rem; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+.ct-sum b { font-weight: 750; color: var(--ink-2); }
+/* The second level hangs on a thin line under the group's −, with a dot for each entry. */
+.ct-items { margin: 0; padding: .1rem 1.25rem 1.15rem 3.3rem; list-style: none; }
+.ct-items[hidden] { padding: 0; }
+.no-js .ct-items[hidden] { display: block; padding: .1rem 1.25rem 1.15rem 3.3rem; content-visibility: visible; }
+.no-js .ct .sl-plus { display: none; }
+.ct-items > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; padding: .55rem 0; }
+.ct-items > li::before { content: ""; position: absolute; z-index: 1; left: calc(-1.5rem - 5px); top: calc(.55rem + .7em - 5px); width: 10px; height: 10px; border: 2px solid var(--acc); border-radius: 50%; background: #fff; }
+.ct-items > li::after { content: ""; position: absolute; left: calc(-1.5rem - 1px); top: 0; bottom: 0; width: 2px; background: var(--acc-line); }
+.ct-items > li:first-child::after { top: calc(.55rem + .7em); }
+.ct-items > li:last-child::after { bottom: auto; height: calc(.55rem + .7em); }
+.ct-items > li:only-child::after { display: none; }
+.ct-name { font-weight: 700; line-height: 1.4; color: var(--ink); }
+.ct-plain { grid-column: 1 / -1; line-height: 1.4; color: var(--ink-2); }
+.ct-desc { grid-column: 1 / -1; font-size: .95rem; line-height: 1.5; color: var(--ink-2); }
+.ct-mods { grid-column: 1 / -1; font-size: .92rem; line-height: 1.5; color: var(--muted); }
+.ct-mods b { font-weight: 750; color: var(--ink-2); }
+.ct-mods a { font-weight: 650; color: var(--acc); text-decoration-color: var(--acc-line); }
+.ct-mods a:hover { text-decoration-color: currentColor; }
+a.ct-name { grid-column: 1 / -1; justify-self: start; text-decoration: none; }
+a.ct-name:hover { color: var(--acc); text-decoration: underline; }
+a.ct-name span { color: var(--acc); }
+.ct-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; align-content: flex-start; gap: .3rem; padding-top: .12rem; }
+/* How each service is billed */
+.ct-tag { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .7rem; font-weight: 800; letter-spacing: .06em; line-height: 1.5; text-transform: uppercase; white-space: nowrap; }
+.t-once { background: var(--sky-50); color: var(--blue); }
+.t-month { background: var(--orange-50); color: var(--orange-dark); }
+.t-year { background: var(--green-50); color: var(--green); }
+.t-need { background: #eef1f4; color: var(--ink-2); }
+.t-free { background: var(--green); color: #fff; }
+@media (max-width: 640px) {
+  .ct .sl-toggle { padding: .85rem .9rem .4rem .8rem; }
+  .ct-sum { padding: 0 .9rem .85rem 3rem; }
+  .ct-items { padding: .1rem .9rem 1rem 3rem; }
+  .no-js .ct-items[hidden] { padding: .1rem .9rem 1rem 3rem; }
+  .ct-legend { padding: .7rem .9rem; }
+  .ct-bar .sl-views button { padding-inline: .8rem; }
+}
+/* On phones the billing tags go under the service name, so the name has the full width. */
+@media (max-width: 560px) {
+  .ct-items > li { grid-template-columns: minmax(0, 1fr); }
+  .ct-tags { justify-content: flex-start; padding-top: .15rem; }
+}
+
+/* ---------- Seller Enablement: a store of your own ---------- */
+.store-block { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(1.5rem, .5rem + 3vw, 3rem); align-items: center; margin-top: 2.5rem; padding: clamp(1.25rem, .75rem + 2vw, 2.25rem); background: linear-gradient(120deg, var(--orange-50), #fff 72%); border: 1px solid var(--orange-line); border-radius: 20px; }
+.store-block h3 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.75rem); }
+.store-block .btn-row { margin-top: 1.25rem; }
+@media (max-width: 860px) { .store-block { grid-template-columns: minmax(0, 1fr); } .store-block .pic { max-width: 32rem; } }
+
+/* ---------- Seller Enablement: how a programme runs ---------- */
+.prep-h { margin: 0 0 .9rem; font-size: 1.15rem; }
+.prep { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; margin: 0 0 3rem; padding: 0; list-style: none; }
+.prep li { position: relative; padding: .95rem 1rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; font-size: .95rem; line-height: 1.45; color: var(--ink-2); }
+.prep b { display: block; margin-bottom: .2rem; font-size: 1rem; color: var(--ink); }
+.prep li + li::before { content: ""; position: absolute; top: 1.35rem; left: calc(-.75rem - 1px); width: .75rem; height: 2px; background: var(--acc-line); }
+@media (max-width: 980px) { .prep { grid-template-columns: repeat(3, minmax(0, 1fr)); } .prep li:nth-child(3n + 1)::before { display: none; } }
+@media (max-width: 640px) { .prep { grid-template-columns: minmax(0, 1fr); gap: .5rem; } .prep li::before { display: none; } }
+.phase-row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(1.5rem, .5rem + 3vw, 3.5rem); align-items: center; }
+.phase-row + .phase-row { margin-top: 2.5rem; }
+.phase-row-flip { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+.phase-row-flip .pic { order: -1; }
+.phases { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: phase; }
+.phases-cont { counter-reset: phase 2; }
+.phase { position: relative; padding: 1.25rem 1.4rem 1.25rem 4.4rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); counter-increment: phase; }
+.phase::before { content: counter(phase); position: absolute; left: 1.2rem; top: 1.15rem; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; box-shadow: 0 0 0 3px var(--acc-50); }
+.phase-when { display: inline-block; margin-bottom: .4rem; padding: .12rem .6rem; border-radius: 999px; background: var(--acc-50); font-size: .75rem; font-weight: 800; letter-spacing: .08em; line-height: 1.5; text-transform: uppercase; color: var(--acc); }
+.phase h3 { margin: 0 0 .45rem; font-size: 1.15rem; }
+.phase .ticks { margin: 0; }
+.phase .ticks li { margin: .3rem 0; font-size: .97rem; }
+@media (max-width: 900px) {
+  .phase-row, .phase-row-flip { grid-template-columns: minmax(0, 1fr); }
+  .phase-row-flip .pic { order: 0; }
+  .phase-row .pic { max-width: 32rem; }
+}
+@media (max-width: 480px) { .phase { padding: 1.1rem 1.1rem 1.1rem 3.9rem; } .phase::before { left: .9rem; width: 2.1rem; height: 2.1rem; } }
+
+/* ---------- Seller Enablement: ways to work ---------- */
+.way-card { display: flex; flex-direction: column; }
+.way-card > p { color: var(--ink-2); }
+.way-card .diagram { margin: .25rem 0 1.25rem; padding: 1.1rem; background: var(--bg-alt); box-shadow: none; }
+.way-card .ticks { margin-bottom: 1.25rem; }
+.way-card dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5rem 1.1rem; margin: auto 0 0; padding-top: 1rem; border-top: 1px dashed var(--line); }
+.way-card dt { padding-top: .2rem; }
+.way-card dd { margin: 0; }
+@media (max-width: 480px) { .way-card dl { grid-template-columns: minmax(0, 1fr); gap: .1rem; } .way-card dd { margin-bottom: .55rem; } }
+.direct-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; margin-top: 1.25rem; padding: 1rem 1.4rem; background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); }
+.direct-line p { margin: 0; }
+
+/* ---------- Seller Enablement: results, each card a link to its story ---------- */
+.result-card { position: relative; display: flex; flex-direction: column; transition: box-shadow .15s, transform .15s; }
+.result-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.result-media { display: flex; flex-direction: column; justify-content: center; min-height: 13.5rem; margin-bottom: 1.1rem; }
+.result-media .browser { box-shadow: none; border-color: var(--line); }
+.result-media .status-list { padding: .4rem 1rem; background: var(--bg-alt); border-radius: 12px; }
+.result-media .small { margin-top: .5rem; }
+.result-card h3 a { color: inherit; text-decoration: none; }
+.result-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.result-card h3 a:focus-visible { outline: none; }
+.result-card:has(h3 a:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+.result-card .link-arrow { margin-top: auto; padding-top: .5rem; }
+/* Three across, the cards share rows, so their tags, titles, prices and links line up. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 981px) {
+    .result-grid, .price-grid { row-gap: 0; }
+    .result-grid > .result-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+    .price-grid > .price-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    .price-grid .who { min-height: 0; }
+  }
+}
+
+/* ---------- Technology: the programme lifecycle, five stages with their modules ---------- */
+.lifecycle { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; margin: 0 0 2rem; padding: 0; list-style: none; counter-reset: stage; }
+.lifecycle > li { position: relative; display: flex; flex-direction: column; padding: 1.1rem 1.1rem 1.2rem; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--acc); border-radius: 14px; counter-increment: stage; }
+.lifecycle > li + li::before { content: ""; position: absolute; top: 1.45rem; left: calc(-.9rem - 1px); width: .9rem; height: 2px; background: var(--acc-line); }
+.lc-title { display: flex; align-items: center; gap: .55rem; margin: 0 0 .35rem; font-size: 1.05rem; }
+.lc-title::before { content: counter(stage); flex: none; display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: var(--acc-50); color: var(--acc); font-size: .85rem; font-weight: 800; }
+.lc-note { margin: 0 0 .9rem; font-size: .9rem; line-height: 1.45; color: var(--muted); }
+.lc-mods { display: flex; flex-wrap: wrap; gap: .35rem; margin: auto 0 0; padding: 0; list-style: none; }
+.lc-mods a { display: block; padding: .28rem .65rem; border: 1px solid var(--acc-line); border-radius: 999px; background: var(--acc-50); font-size: .85rem; font-weight: 700; line-height: 1.35; color: var(--acc); text-decoration: none; }
+.lc-mods a:hover { background: var(--acc); border-color: var(--acc); color: #fff; }
+@media (max-width: 1000px) {
+  .lifecycle { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .lifecycle > li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 1.5rem; align-items: start; border-top-width: 1px; border-left: 4px solid var(--acc); }
+  .lifecycle > li + li::before { top: auto; bottom: 100%; left: 1.95rem; width: 2px; height: .6rem; }
+  .lc-note { margin: 0; }
+  .lc-mods { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+@media (max-width: 600px) {
+  .lifecycle > li { grid-template-columns: minmax(0, 1fr); }
+  .lc-mods { grid-column: 1; grid-row: auto; margin-top: .8rem; }
+}
+
+/* ---------- Technology: smaller cards beside a picture ---------- */
+.mini-cards { gap: 1rem; }
+.mini-cards .card { padding: 1.15rem 1.2rem; }
+.mini-cards .card-icon { width: 40px; height: 40px; margin-bottom: .7rem; }
+.mini-cards h3 { font-size: 1.05rem; }
+.mini-cards p { font-size: .95rem; color: var(--ink-2); }
+.proof-grid .card p { font-size: .97rem; }
+/* On the Technology page, section labels take the line's blue (sky on navy). */
+.ip-tech .section .eyebrow { color: var(--blue); }
+.ip-tech .cta-band .eyebrow { color: var(--sky); }

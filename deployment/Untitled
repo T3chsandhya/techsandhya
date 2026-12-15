@@ -1,0 +1,4 @@
+DEployment script
+chmod +x ~/deploy.sh
+bash ~/deploy.sh
+~/deploy.sh
